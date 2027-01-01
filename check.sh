@@ -18,10 +18,11 @@ run analyze . flutter analyze --no-pub &
 run frame packages/turn_frame dart test -r failures-only &
 run server packages/turn_frame_server dart test -r failures-only &
 run app packages/turn_frame_app flutter test --no-pub --timeout 40s -r failures-only &
+run scanner packages/turn_frame_scanner flutter test --no-pub --timeout 40s -r failures-only &
 wait
 
 failed=0
-for name in format analyze frame server app; do
+for name in format analyze frame server app scanner; do
   if [ "$(cat "$logs/$name.code")" = 0 ]; then
     echo "ok      $name"
   else

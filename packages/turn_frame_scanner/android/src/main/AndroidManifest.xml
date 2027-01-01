@@ -1,0 +1,9 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The library adds the permission for the camera. -->
+    <application>
+        <activity
+            android:name=".ScannerActivity"
+            android:exported="false"
+            android:theme="@style/zxing_CaptureTheme"/>
+    </application>
+</manifest>

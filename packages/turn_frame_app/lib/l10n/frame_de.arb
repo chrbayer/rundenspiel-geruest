@@ -73,5 +73,7 @@
   "careerTitle": "Deine Erfolge",
   "careerEmpty": "Noch ist kein Spiel beendet. Sobald eines zu Ende ist, steht es hier.",
   "careerTotal": "{won, plural, =1{1 Sieg} other{{won} Siege}}, {lost, plural, =1{1 Niederlage} other{{lost} Niederlagen}}",
-  "careerScore": "{won} gewonnen, {lost} verloren"
+  "careerScore": "{won} gewonnen, {lost} verloren",
+  "scan": "QR-Code scannen",
+  "scanDenied": "Ohne Kamera geht es mit Code oder Link. Erlauben kannst du sie in den Android-Einstellungen."
 }

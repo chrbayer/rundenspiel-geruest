@@ -6,6 +6,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 |---|---|---|
 | `packages/turn_frame` | reines Dart: Links, Serveradressen, Rechtliches, Anfragen an den Server | GPL-3.0 |
 | `packages/turn_frame_app` | Flutter: Startseite, Einstellungen, Anleitung, Datensicherung, Erfolge, Missionsliste, Online-Liste, Formulare und Rückfragen, mit eigenen Texten (Deutsch, Englisch); für Android ein kleines Plugin zum Speichern von Dateien, für Schleifen ohne Lücke und für Benachrichtigungen | GPL-3.0 |
+| `packages/turn_frame_scanner` | Flutter-Plugin für Android: QR-Codes mit der Kamera lesen. Eigenes Paket, weil es das Kamerarecht in die App bringt | GPL-3.0 |
 | `packages/turn_frame_server` | Einstellungen aus der Umgebung, Bremse gegen Raten, Wecken der Mitspieler, Start und Ende | AGPL-3.0 |
 
 ## Regeln
@@ -39,6 +40,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | `CareerPage`, `AwardStrip`, `NewAwards` | Erfolge mit Titel, Hinweis, Stand und Ziel; Siege, Niederlagen und Zahlen aus allen Partien | Anzeige, Erfolge und Bilanz als zwei Reiter |
 | `MissionsPage`, `HintCard` | Missionen mit Auftrag, was beim Start geschieht, Text des Hinweises | Liste, Rückfrage, Hinweiskarte |
 | `shareText`, `canShare`, `CopyButton`, `shareTicket` | Text oder Link | Teilen-Menü (nur Android), Zwischenablage, Fenster mit QR-Code |
+| `scanText`, `ScanButton`, `canScan` (`turn_frame_scanner`) | Aufforderung, was mit dem Text geschieht | Kamerarecht, Lesen auf dem Gerät ohne Google-Dienste, Meldung ohne Kamera |
 | `Backup` | Kennung der Datei, Teile (`BackupPart`) | Datei, Warnung, Meldungen |
 
 Für Tests gibt es `package:turn_frame_app/testing.dart` (`MemoryStorage`).

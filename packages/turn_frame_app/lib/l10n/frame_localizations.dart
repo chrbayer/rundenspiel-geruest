@@ -538,6 +538,18 @@ abstract class FrameLocalizations {
   /// In en, this message translates to:
   /// **'{won} won, {lost} lost'**
   String careerScore(int won, int lost);
+
+  /// No description provided for @scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get scan;
+
+  /// No description provided for @scanDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Without the camera, use the code or link. You can allow it in the Android settings.'**
+  String get scanDenied;
 }
 
 class _FrameLocalizationsDelegate

@@ -107,5 +107,7 @@
   "careerTotal": "{won, plural, =1{1 victory} other{{won} victories}}, {lost, plural, =1{1 defeat} other{{lost} defeats}}",
   "@careerTotal": {"placeholders": {"won": {"type": "int"}, "lost": {"type": "int"}}},
   "careerScore": "{won} won, {lost} lost",
-  "@careerScore": {"placeholders": {"won": {"type": "int"}, "lost": {"type": "int"}}}
+  "@careerScore": {"placeholders": {"won": {"type": "int"}, "lost": {"type": "int"}}},
+  "scan": "Scan QR code",
+  "scanDenied": "Without the camera, use the code or link. You can allow it in the Android settings."
 }

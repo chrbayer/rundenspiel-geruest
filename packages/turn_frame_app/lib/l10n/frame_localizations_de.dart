@@ -277,4 +277,11 @@ class FrameLocalizationsDe extends FrameLocalizations {
   String careerScore(int won, int lost) {
     return '$won gewonnen, $lost verloren';
   }
+
+  @override
+  String get scan => 'QR-Code scannen';
+
+  @override
+  String get scanDenied =>
+      'Ohne Kamera geht es mit Code oder Link. Erlauben kannst du sie in den Android-Einstellungen.';
 }

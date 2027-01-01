@@ -1,0 +1,26 @@
+name: turn_frame_scanner
+description: Reads QR codes with the camera, for the apps of our turn-based games.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  turn_frame_app:
+    path: ../turn_frame_app
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        package: io.github.chrbayer.turn_frame_scanner
+        pluginClass: ScannerPlugin

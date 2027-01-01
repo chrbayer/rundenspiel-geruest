@@ -7,4 +7,5 @@ environment:
 workspace:
   - packages/turn_frame
   - packages/turn_frame_app
+  - packages/turn_frame_scanner
   - packages/turn_frame_server
