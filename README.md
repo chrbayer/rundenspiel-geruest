@@ -44,6 +44,8 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | `scanText`, `ScanButton`, `canScan` (`turn_frame_scanner`) | Aufforderung, was mit dem Text geschieht | Kamerarecht, Lesen auf dem Gerät ohne Google-Dienste, Meldung ohne Kamera |
 | `Backup` | Kennung der Datei, Teile (`BackupPart`) | Datei, Warnung, Meldungen |
 
+**Lizenzen:** Flutter nennt auf der Lizenzseite nur Dart-Pakete. Die Android-Bibliotheken stehen deshalb in `THIRD_PARTY_LICENSES` von `turn_frame_app` (auch die von Flutter und üblichen Plugins) und `turn_frame_scanner`. Kommt eine neue hinzu, dort ergänzen; welche in der App sind, zeigt `./gradlew :app:dependencies --configuration releaseRuntimeClasspath`.
+
 Für Tests gibt es `package:turn_frame_app/testing.dart` (`MemoryStorage`).
 
 ## Einbinden

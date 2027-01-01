@@ -29,6 +29,9 @@ dev_dependencies:
 
 flutter:
   generate: true
+  # Of the libraries in the Android app, which Flutter does not find itself.
+  licenses:
+    - THIRD_PARTY_LICENSES
   plugin:
     platforms:
       android:
