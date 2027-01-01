@@ -2,6 +2,7 @@
 library;
 
 export 'l10n/frame_localizations.dart' show FrameLocalizations;
+export 'src/alerts.dart';
 export 'src/awards.dart';
 export 'src/backup.dart';
 export 'src/dialogs.dart';

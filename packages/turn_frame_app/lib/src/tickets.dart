@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:turn_frame/turn_frame.dart';
 
+import 'alerts.dart';
 import 'backup.dart';
 import 'storage.dart';
 
@@ -35,9 +36,14 @@ class OnlineTicket {
 
 /// Keeps the tickets of this device and what was last typed into the forms.
 class TicketStore extends ChangeNotifier {
-  TicketStore(this._storage, {required this.usualServer});
+  TicketStore(this._storage, {required this.usualServer, this.alerts}) {
+    if (alerts case final alerts?) unawaited(tickets().then(alerts.setGames));
+  }
 
   final TextStorage _storage;
+
+  /// Told about every change. Null where there are no notifications.
+  final TurnAlerts? alerts;
 
   /// For those who have never chosen one.
   final Uri usualServer;
@@ -93,6 +99,7 @@ class TicketStore extends ChangeNotifier {
         _tickets,
         jsonEncode([for (final t in list) t.toJson()]),
       );
+      unawaited(alerts?.setGames(list));
       notifyListeners();
     });
     _last = done.catchError((_) {});

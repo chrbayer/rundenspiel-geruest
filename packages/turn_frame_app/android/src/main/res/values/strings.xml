@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A game replaces any of these with its own text of the same name. -->
+<resources>
+    <string name="turn_frame_turn_channel">Your turn</string>
+    <string name="turn_frame_turn_title">It is your turn</string>
+    <string name="turn_frame_turn_text">%1$s · Round %2$d</string>
+    <string name="turn_frame_lobby_channel">Players and starts</string>
+    <string name="turn_frame_joined_title">Somebody has joined your game</string>
+    <plurals name="turn_frame_joined_text">
+        <item quantity="one">%1$s · %2$d seat left</item>
+        <item quantity="other">%1$s · %2$d seats left</item>
+    </plurals>
+    <string name="turn_frame_started_title">The game has started</string>
+</resources>

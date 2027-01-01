@@ -436,6 +436,36 @@ abstract class FrameLocalizations {
   /// In en, this message translates to:
   /// **'Statistics'**
   String get statistics;
+
+  /// No description provided for @alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Notify me about online games'**
+  String get alerts;
+
+  /// No description provided for @alertsWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'When it is your turn, somebody joins your game or it starts.'**
+  String get alertsWhat;
+
+  /// No description provided for @alertsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked for this app in the Android settings.'**
+  String get alertsBlocked;
+
+  /// No description provided for @alertsPolling.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks about every 15 minutes, less often while the device is idle. An app like ntfy makes it immediate.'**
+  String get alertsPolling;
+
+  /// No description provided for @alertsPush.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately through {app}.'**
+  String alertsPush(String app);
 }
 
 class _FrameLocalizationsDelegate

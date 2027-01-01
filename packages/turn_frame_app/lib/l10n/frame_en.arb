@@ -87,5 +87,11 @@
   "gotIt": "Got it",
   "soundOn": "Sound on",
   "soundOff": "Sound off",
-  "statistics": "Statistics"
+  "statistics": "Statistics",
+  "alerts": "Notify me about online games",
+  "alertsWhat": "When it is your turn, somebody joins your game or it starts.",
+  "alertsBlocked": "Blocked for this app in the Android settings.",
+  "alertsPolling": "Checks about every 15 minutes, less often while the device is idle. An app like ntfy makes it immediate.",
+  "alertsPush": "Immediately through {app}.",
+  "@alertsPush": {"placeholders":{"app":{"type":"String"}}}
 }

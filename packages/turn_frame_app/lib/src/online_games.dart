@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:turn_frame/client.dart';
 
 import '../l10n/frame_localizations.dart';
+import 'alerts.dart';
 import 'dialogs.dart';
 import 'frame.dart';
 import 'start_page.dart';
@@ -81,7 +82,11 @@ class _OnlineGamesState<T extends Object, A extends FrameApi>
   void initState() {
     super.initState();
     _lifecycle = AppLifecycleListener(
-      onResume: _refresh,
+      onResume: () {
+        // The player may come from the settings of the device.
+        unawaited(widget.store.alerts?.refresh());
+        _refresh();
+      },
       onHide: () => _timer?.cancel(),
     );
     widget.store.addListener(_refresh);
@@ -219,6 +224,7 @@ class _OnlineGamesState<T extends Object, A extends FrameApi>
               ),
             ],
           ),
+          if (widget.store.alerts case final alerts?) AlertSwitch(alerts),
           ...widget.options,
         ],
         for (final (t, e) in entries)

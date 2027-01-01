@@ -11,7 +11,7 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.PluginRegistry
 import java.io.IOException
 
-/** Saves a file where the player likes, and has [Music] played. */
+/** Saves a file where the player likes, has [Music] played and passes on wishes to [Alerts]. */
 class TurnFramePlugin :
     FlutterPlugin,
     ActivityAware,
@@ -20,6 +20,7 @@ class TurnFramePlugin :
     private var channel: MethodChannel? = null
     private var audio: MethodChannel? = null
     private var music: Music? = null
+    private var alerts: AlertChannel? = null
     private var binding: ActivityPluginBinding? = null
     private var waiting: MethodChannel.Result? = null
     private var data = ByteArray(0)
@@ -28,6 +29,7 @@ class TurnFramePlugin :
         channel = MethodChannel(engine.binaryMessenger, "turn_frame/files").also { it.setMethodCallHandler(this) }
         val player = Music(engine.applicationContext).also { music = it }
         audio = MethodChannel(engine.binaryMessenger, "turn_frame/audio").also { it.setMethodCallHandler(player) }
+        alerts = AlertChannel(engine.applicationContext, engine.binaryMessenger)
     }
 
     override fun onDetachedFromEngine(engine: FlutterPlugin.FlutterPluginBinding) {
@@ -37,14 +39,18 @@ class TurnFramePlugin :
         audio = null
         music?.release()
         music = null
+        alerts?.release()
+        alerts = null
     }
 
     override fun onAttachedToActivity(activity: ActivityPluginBinding) {
         binding = activity.also { it.addActivityResultListener(this) }
+        alerts?.attach(activity)
     }
 
     override fun onDetachedFromActivity() {
         binding?.removeActivityResultListener(this)
+        alerts?.detach()
         binding = null
     }
 

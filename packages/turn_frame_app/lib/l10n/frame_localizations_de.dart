@@ -204,4 +204,24 @@ class FrameLocalizationsDe extends FrameLocalizations {
 
   @override
   String get statistics => 'Statistik';
+
+  @override
+  String get alerts => 'Über Online-Spiele benachrichtigen';
+
+  @override
+  String get alertsWhat =>
+      'Wenn du dran bist, jemand deinem Spiel beitritt oder es beginnt.';
+
+  @override
+  String get alertsBlocked =>
+      'In den Android-Einstellungen für diese App gesperrt.';
+
+  @override
+  String get alertsPolling =>
+      'Prüft etwa alle 15 Minuten, bei ruhendem Gerät seltener. Sofort geht es mit einer App wie ntfy.';
+
+  @override
+  String alertsPush(String app) {
+    return 'Sofort über $app.';
+  }
 }

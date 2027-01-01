@@ -5,8 +5,8 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | Paket | Inhalt | Lizenz |
 |---|---|---|
 | `packages/turn_frame` | reines Dart: Links, Serveradressen, Rechtliches, Anfragen an den Server | GPL-3.0 |
-| `packages/turn_frame_app` | Flutter: Startseite, Einstellungen, Anleitung, Datensicherung, Erfolge, Missionsliste, Online-Liste, Formulare und Rückfragen, mit eigenen Texten (Deutsch, Englisch); für Android ein kleines Plugin zum Speichern von Dateien und für Schleifen ohne Lücke | GPL-3.0 |
-| `packages/turn_frame_server` | Einstellungen aus der Umgebung, Bremse gegen Raten, Start und Ende | AGPL-3.0 |
+| `packages/turn_frame_app` | Flutter: Startseite, Einstellungen, Anleitung, Datensicherung, Erfolge, Missionsliste, Online-Liste, Formulare und Rückfragen, mit eigenen Texten (Deutsch, Englisch); für Android ein kleines Plugin zum Speichern von Dateien, für Schleifen ohne Lücke und für Benachrichtigungen | GPL-3.0 |
+| `packages/turn_frame_server` | Einstellungen aus der Umgebung, Bremse gegen Raten, Wecken der Mitspieler, Start und Ende | AGPL-3.0 |
 
 ## Regeln
 
@@ -23,6 +23,8 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 |---|---|---|
 | `StartPage`, `TitleBanner`, `PlayButtons`, `SavedGames`, `PageLinks` | Bild, Schrift, Namen der Partien, Ziele der Knöpfe | Aufbau, Reihenfolge, Rückfragen |
 | `OnlineGames`, `OnlineWays` | Abfrage am Server, Beschreibung einer Partie, Seiten | Abfragen im Takt, wartende Partien zuerst, Rückweg zur Startseite |
+| `TurnAlerts`, `AlertSwitch` | Version der Nachrichten, Schema der Links (auch als `intent-filter` im Manifest, sonst verwirft Flutter sie in Release-Fassungen vor Android 14), `seen` beim Ansehen einer Runde; eigene Texte und Symbol als Android-Ressourcen `turn_frame_*` | Benachrichtigungen auf Android, ganz in Kotlin: etwa alle 15 Minuten, mit einer UnifiedPush-App sofort; Schalter über der Online-Liste |
+| `Waker`, `WakeStore` (Server) | wen etwas angeht, Ablage der Adressen, die Anfragen `notify` und `news` (`GameNews`) | leeres Wecksignal, Wiederholung, Schutz des eigenen Netzes |
 | `TicketStore` | Speicher, üblicher Server | Tickets, letzter Name und Server |
 | `Settings`, `SettingsSheet` | `Toggle`s und `Level`s mit Schlüssel, Abschnitte | Speichern, Schalter, Schieberegler |
 | `SoundEffects`, `SoundButton` | `assets/sounds/<Name>.wav`, wann was zu hören ist | Abspielen, Lautstärke, Stummschalten |
