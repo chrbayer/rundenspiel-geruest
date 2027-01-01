@@ -286,50 +286,55 @@ void main() {
     expect(opened, 1);
   });
 
-  Widget missionsHome({bool isNew = false, int? start, bool isKnown = true}) =>
-      MissionsHome(
-        isNew: isNew,
-        start: start,
-        exercises: isKnown
-            ? MissionsArea(
-                about: 'Zum Lernen',
-                children: [
-                  MissionGroupView(
-                    MissionGroup(title: 'Basis', missions: [mission('A', [])]),
-                  ),
-                ],
-              )
-            : null,
-        campaigns: MissionsArea(
-          about: 'Geschichten',
-          children: [
-            CampaignCard(
-              picture: const SizedBox(),
-              title: 'Die erste',
-              rules: 'Regeln: Basis',
-              about: 'Worum es geht',
-              done: 2,
-              all: 7,
-              onTap: () {},
-            ),
-            CampaignCard(
-              picture: const SizedBox(),
-              title: 'Die zweite',
-              about: 'Worum es geht',
-              done: 2,
-              all: 9,
-              hasStars: true,
-              onTap: () {},
-            ),
-          ],
+  Widget missionsHome({
+    bool exercisesDone = false,
+    bool hasWonMission = true,
+    int? start,
+    bool isKnown = true,
+  }) => MissionsHome(
+    exercisesDone: exercisesDone,
+    hasWonMission: hasWonMission,
+    start: start,
+    exercises: isKnown
+        ? MissionsArea(
+            about: 'Zum Lernen',
+            children: [
+              MissionGroupView(
+                MissionGroup(title: 'Basis', missions: [mission('A', [])]),
+              ),
+            ],
+          )
+        : null,
+    campaigns: MissionsArea(
+      about: 'Geschichten',
+      children: [
+        CampaignCard(
+          picture: const SizedBox(),
+          title: 'Die erste',
+          rules: 'Regeln: Basis',
+          about: 'Worum es geht',
+          done: 2,
+          all: 7,
+          onTap: () {},
         ),
-        others: const [
-          (
-            'Eigene',
-            MissionsArea(about: 'Gebautes', ifEmpty: 'Nichts', children: []),
-          ),
-        ],
-      );
+        CampaignCard(
+          picture: const SizedBox(),
+          title: 'Die zweite',
+          about: 'Worum es geht',
+          done: 2,
+          all: 9,
+          hasStars: true,
+          onTap: () {},
+        ),
+      ],
+    ),
+    others: const [
+      (
+        'Eigene',
+        MissionsArea(about: 'Gebautes', ifEmpty: 'Nichts', children: []),
+      ),
+    ],
+  );
 
   testWidgets('exercises come before campaigns and the rest', (tester) async {
     begin();
@@ -352,7 +357,7 @@ void main() {
         tester.getTopLeft(find.text(name)).dx,
     ];
     expect(lefts, [...lefts]..sort());
-    // Whoever has played before goes on with a story.
+    // Whoever has won a mission goes on with the story.
     expect(find.text('Geschichten'), findsOneWidget);
     expect(find.text('Regeln: Basis'), findsOneWidget);
     expect(find.text('2 von 7 geschafft'), findsOneWidget);
@@ -361,13 +366,23 @@ void main() {
     expect(find.text('Nichts'), findsOneWidget);
   });
 
-  for (final (isNew, start, about) in const [
-    (true, null, 'Zum Lernen'),
-    (false, 2, 'Gebautes'),
+  for (final (exercisesDone, hasWonMission, start, about) in const [
+    (false, false, null, 'Zum Lernen'),
+    (true, false, null, 'Geschichten'),
+    (false, true, null, 'Geschichten'),
+    (false, false, 2, 'Gebautes'),
   ]) {
-    testWidgets('the missions begin with "$about"', (tester) async {
+    testWidgets('the missions begin with "$about" '
+        '($exercisesDone, $hasWonMission)', (tester) async {
       begin();
-      await open(tester, missionsHome(isNew: isNew, start: start));
+      await open(
+        tester,
+        missionsHome(
+          exercisesDone: exercisesDone,
+          hasWonMission: hasWonMission,
+          start: start,
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.text(about), findsOneWidget);
     });

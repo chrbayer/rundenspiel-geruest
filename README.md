@@ -38,7 +38,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | `ManualPage`, `ManualChapter` | Kapitel, Symbole, Bilder | Aufbau, Aufschlagen an einer Stelle (`startsHere`) |
 | `Records` | Schlüsselanfang, Prüfung eines Eintrags | Ablage von Ergebnissen, jedes nur einmal, samt Sicherung |
 | `CareerPage`, `AwardStrip`, `NewAwards` | Erfolge mit Titel, Hinweis, Stand und Ziel; Siege, Niederlagen und Zahlen aus allen Partien | Anzeige, Erfolge und Bilanz als zwei Reiter |
-| `MissionsHome`, `MissionsArea`, `CampaignCard` | Inhalt der Bereiche: Übungen (`MissionGroupView` oder `CampaignCard`), Kampagnen, weitere (`others`) | die eine Seite hinter „Missionen“: zuerst Übungen, dann Kampagnen, dann der Rest; wer neu ist, beginnt bei den Übungen |
+| `MissionsHome`, `MissionsArea`, `CampaignCard` | Inhalt der Bereiche: Übungen (`MissionGroupView` oder `CampaignCard`), Kampagnen, weitere (`others`) | die eine Seite hinter „Missionen“: zuerst Übungen, dann Kampagnen, dann der Rest; sie beginnt bei den Übungen, bis alle geschafft sind (`exercisesDone`) oder eine Kampagnenmission gewonnen ist (`hasWonMission`) |
 | `MissionsPage`, `MissionCard`, `MissionSheet`, `PictureCard` | zu jeder Mission (`MissionEntry`) Bild, Geschichte, Aufgaben, Stufen und Stand, ob sie offen ist, was beim Start geschieht | Liste mit Bildern, Blatt vor dem Start, Rückfrage vor dem Neubeginn; als Haken oder mit Sternen (`hasStars`). `MissionTasks` und `MissionStars` auch einzeln |
 | `HintCard` | Text des Hinweises | Hinweiskarte |
 | `SystemBar` | nur bei Seiten, die unten eine andere Farbe haben als ihr Aussehen: diese Farbe | Tastenleiste von Android passend zur Seite; `Frame` macht das für alle |

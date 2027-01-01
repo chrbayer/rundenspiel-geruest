@@ -456,7 +456,8 @@ class MissionsHome extends StatelessWidget {
     required this.exercises,
     required this.campaigns,
     this.others = const [],
-    required this.isNew,
+    required this.exercisesDone,
+    required this.hasWonMission,
     this.start,
     this.actions = const [],
   });
@@ -465,8 +466,9 @@ class MissionsHome extends StatelessWidget {
   final Widget? exercises, campaigns;
   final List<(String name, Widget page)> others;
 
-  /// Whoever is new begins with the exercises, all others with the campaigns.
-  final bool isNew;
+  /// The exercises are shown first until all of them are done or a mission of
+  /// a campaign is won, and the campaigns from then on.
+  final bool exercisesDone, hasWonMission;
 
   /// The area shown first if it is another one, counted from 0.
   final int? start;
@@ -492,7 +494,7 @@ class MissionsHome extends StatelessWidget {
         Theme.of(context).colorScheme.onSurface;
     return DefaultTabController(
       length: areas.length,
-      initialIndex: start ?? (isNew ? 0 : 1),
+      initialIndex: start ?? (exercisesDone || hasWonMission ? 1 : 0),
       child: Scaffold(
         appBar: AppBar(
           title: Text(l.missions),
