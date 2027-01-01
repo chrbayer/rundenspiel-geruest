@@ -1,6 +1,8 @@
 import 'package:flutter/widgets.dart';
 import 'package:turn_frame/client.dart';
 
+import 'alerts.dart';
+
 /// What the shared pages have to know about the game. Belongs above the
 /// navigator, so into the `builder` of the app.
 class Frame extends InheritedWidget {
@@ -10,6 +12,7 @@ class Frame extends InheritedWidget {
     required this.refusal,
     required this.publicServer,
     Uri? usualServer,
+    this.alerts,
     required super.child,
   }) : usualServer = usualServer ?? publicServer;
 
@@ -25,6 +28,9 @@ class Frame extends InheritedWidget {
   /// Suggested to those who have never chosen one. In the browser that is
   /// mostly the server the app comes from.
   final Uri usualServer;
+
+  /// Null where there are no notifications.
+  final TurnAlerts? alerts;
 
   static Frame of(BuildContext context) =>
       context.getInheritedWidgetOfExactType<Frame>()!;

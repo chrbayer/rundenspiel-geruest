@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:turn_frame/turn_frame.dart';
 
 import '../l10n/frame_localizations.dart';
+import 'frame.dart';
+import 'settings.dart';
 import 'tickets.dart';
 
 /// Notifications for when the player is wanted and the app is closed.
@@ -112,17 +114,42 @@ class TurnAlerts extends ChangeNotifier {
 }
 
 /// Turns [TurnAlerts] on and off, and says how fast they are.
-class AlertSwitch extends StatelessWidget {
-  const AlertSwitch(this.alerts, {super.key});
+class AlertSwitch extends StatefulWidget {
+  const AlertSwitch(this.alerts, {super.key, this.padding = EdgeInsets.zero});
   final TurnAlerts alerts;
+
+  /// Null for the usual one of a list.
+  final EdgeInsetsGeometry? padding;
+
+  /// For the settings, where it can be found before the first game. Empty
+  /// where there are no notifications.
+  static List<SettingsSection> section(BuildContext context) => [
+    if (Frame.of(context).alerts case final alerts?)
+      SettingsSection(FrameLocalizations.of(context).online, [
+        AlertSwitch(alerts, padding: null),
+      ]),
+  ];
+
+  @override
+  State<AlertSwitch> createState() => _AlertSwitchState();
+}
+
+class _AlertSwitchState extends State<AlertSwitch> {
+  @override
+  void initState() {
+    super.initState();
+    // May have been changed in Android, or never been asked for.
+    unawaited(widget.alerts.refresh());
+  }
 
   @override
   Widget build(BuildContext context) {
+    final alerts = widget.alerts;
     final l = FrameLocalizations.of(context);
     return ListenableBuilder(
       listenable: alerts,
       builder: (_, _) => SwitchListTile(
-        contentPadding: EdgeInsets.zero,
+        contentPadding: widget.padding,
         title: Text(l.alerts),
         subtitle: Text(
           [

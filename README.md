@@ -23,7 +23,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 |---|---|---|
 | `StartPage`, `TitleBanner`, `PlayButtons`, `SavedGames`, `PageLinks` | Bild, Schrift, Namen der Partien, Ziele der Knöpfe | Aufbau, Reihenfolge, Rückfragen |
 | `OnlineGames`, `OnlineWays` | Abfrage am Server, Beschreibung einer Partie, Seiten | Abfragen im Takt, wartende Partien zuerst, Rückweg zur Startseite |
-| `TurnAlerts`, `AlertSwitch` | Version der Nachrichten, Schema der Links (auch als `intent-filter` im Manifest, sonst verwirft Flutter sie in Release-Fassungen vor Android 14), `seen` beim Ansehen einer Runde; eigene Texte und Symbol als Android-Ressourcen `turn_frame_*` | Benachrichtigungen auf Android, ganz in Kotlin: etwa alle 15 Minuten, mit einer UnifiedPush-App sofort; Schalter über der Online-Liste |
+| `TurnAlerts`, `AlertSwitch` | Version der Nachrichten, Schema der Links (auch als `intent-filter` im Manifest, sonst verwirft Flutter sie in Release-Fassungen vor Android 14), `seen` beim Ansehen einer Runde; eigene Texte und Symbol als Android-Ressourcen `turn_frame_*` | Benachrichtigungen auf Android, ganz in Kotlin: etwa alle 15 Minuten, mit einer UnifiedPush-App sofort; Schalter über der Online-Liste, mit `AlertSwitch.section` auch in den Einstellungen (`alerts` an `Frame` geben) |
 | `Waker`, `WakeStore` (Server) | wen etwas angeht, Ablage der Adressen, die Anfragen `notify` und `news` (`GameNews`) | leeres Wecksignal, Wiederholung, Schutz des eigenen Netzes |
 | `TicketStore` | Speicher, üblicher Server | Tickets, letzter Name und Server |
 | `Settings`, `SettingsSheet` | `Toggle`s, `Level`s und `OneOf`s mit Schlüssel, Abschnitte | Speichern, Schalter, Schieberegler |
