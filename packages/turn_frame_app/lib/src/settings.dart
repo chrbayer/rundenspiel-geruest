@@ -13,23 +13,56 @@ class Toggle {
   final bool initially;
 }
 
+/// Something that can be more or less, such as how loud it is. The [key] is
+/// also the one in the storage, so it must never change.
+class Level {
+  const Level(this.key, {this.initially = 1});
+  final String key;
+  final double initially;
+
+  /// Less than this, a switch is meant for.
+  static const min = 0.1;
+}
+
 /// What the player likes, on this device.
 class Settings extends ChangeNotifier {
-  Settings(this._storage, List<Toggle> toggles) {
-    unawaited(_load(toggles));
+  Settings(
+    this._storage,
+    List<Toggle> toggles, {
+    List<Level> levels = const [],
+  }) {
+    ready = _load(toggles, levels);
   }
+
+  /// When everything has been read.
+  late final Future<void> ready;
 
   final TextStorage _storage;
   final Map<String, bool> _values = {};
+  final Map<String, double> _levels = {};
 
   bool operator [](Toggle t) => _values[t.key] ?? t.initially;
 
-  Future<void> _load(List<Toggle> toggles) async {
+  /// Where the slider stands, from [Level.min] to 1.
+  double level(Level v) => _levels[v.key] ?? v.initially;
+
+  void setLevel(Level v, double value) {
+    _levels[v.key] = value;
+    notifyListeners();
+    unawaited(_storage.write(v.key, '$value').catchError((_) {}));
+  }
+
+  Future<void> _load(List<Toggle> toggles, List<Level> levels) async {
     try {
       for (final t in toggles) {
         final text = await _storage.read(t.key);
         // What was switched in the meantime is newer.
         if (text != null) _values.putIfAbsent(t.key, () => text != 'off');
+      }
+      for (final v in levels) {
+        final value = double.tryParse(await _storage.read(v.key) ?? '');
+        if (value == null || !value.isFinite) continue;
+        _levels.putIfAbsent(v.key, () => value.clamp(Level.min, 1));
       }
       notifyListeners();
     } on Object catch (e) {
@@ -131,6 +164,50 @@ class SettingSwitch extends StatelessWidget {
     subtitle: hint == null ? null : Text(hint!),
     value: settings[toggle],
     onChanged: (_) => settings.toggle(toggle),
+  );
+}
+
+/// How loud something is.
+class SettingSlider extends StatelessWidget {
+  const SettingSlider(
+    this.settings,
+    this.level, {
+    super.key,
+    required this.name,
+    this.enabled = true,
+    this.onDone,
+  });
+
+  final Settings settings;
+  final Level level;
+
+  /// Read out, and shown before the slider.
+  final String name;
+  final bool enabled;
+
+  /// The player has let go of it.
+  final VoidCallback? onDone;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: Row(
+      children: [
+        Expanded(flex: 2, child: ExcludeSemantics(child: Text(name))),
+        Expanded(
+          flex: 3,
+          child: Slider(
+            value: settings.level(level),
+            min: Level.min,
+            divisions: 9,
+            label: '${(100 * settings.level(level)).round()} %',
+            semanticFormatterCallback: (x) => '$name ${(100 * x).round()} %',
+            onChanged: enabled ? (x) => settings.setLevel(level, x) : null,
+            onChangeEnd: (_) => onDone?.call(),
+          ),
+        ),
+      ],
+    ),
   );
 }
 

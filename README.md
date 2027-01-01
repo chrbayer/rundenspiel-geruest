@@ -5,7 +5,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | Paket | Inhalt | Lizenz |
 |---|---|---|
 | `packages/turn_frame` | reines Dart: Links, Serveradressen, Rechtliches, Anfragen an den Server | GPL-3.0 |
-| `packages/turn_frame_app` | Flutter: Startseite, Einstellungen, Anleitung, Datensicherung, Erfolge, Missionsliste, Online-Liste, Formulare und Rückfragen, mit eigenen Texten (Deutsch, Englisch); für Android ein kleines Plugin zum Speichern von Dateien | GPL-3.0 |
+| `packages/turn_frame_app` | Flutter: Startseite, Einstellungen, Anleitung, Datensicherung, Erfolge, Missionsliste, Online-Liste, Formulare und Rückfragen, mit eigenen Texten (Deutsch, Englisch); für Android ein kleines Plugin zum Speichern von Dateien und für Schleifen ohne Lücke | GPL-3.0 |
 | `packages/turn_frame_server` | Einstellungen aus der Umgebung, Bremse gegen Raten, Start und Ende | AGPL-3.0 |
 
 ## Regeln
@@ -24,7 +24,10 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | `StartPage`, `TitleBanner`, `PlayButtons`, `SavedGames`, `PageLinks` | Bild, Schrift, Namen der Partien, Ziele der Knöpfe | Aufbau, Reihenfolge, Rückfragen |
 | `OnlineGames`, `OnlineWays` | Abfrage am Server, Beschreibung einer Partie, Seiten | Abfragen im Takt, wartende Partien zuerst, Rückweg zur Startseite |
 | `TicketStore` | Speicher, üblicher Server | Tickets, letzter Name und Server |
-| `Settings`, `SettingsSheet` | `Toggle`s mit Schlüssel, Abschnitte | Speichern, Anzeige |
+| `Settings`, `SettingsSheet` | `Toggle`s und `Level`s mit Schlüssel, Abschnitte | Speichern, Schalter, Schieberegler |
+| `SoundEffects`, `SoundButton` | `assets/sounds/<Name>.wav`, wann was zu hören ist | Abspielen, Lautstärke, Stummschalten |
+| `Music` | `Track`s (`assets/music/ogg` und `mp3`), was die Karte gerade zeigt | Überblenden, Pause im Hintergrund, Rücksicht auf andere Apps, lückenlose Schleifen auf Android |
+| `ResultPage`, `StatsPage`, `CurveChart` | Bild, Texte, Zahlen, was die Knöpfe tun | Aufbau, Kurven, Auswahl des Spielers |
 | `ManualPage`, `ManualChapter` | Kapitel, Symbole, Bilder | Aufbau, Aufschlagen an einer Stelle (`startsHere`) |
 | `Records` | Schlüsselanfang, Prüfung eines Eintrags | Ablage von Ergebnissen, jedes nur einmal, samt Sicherung |
 | `AwardsPage`, `AwardStrip`, `NewAwards` | Erfolge mit Titel, Hinweis, Stand und Ziel | Anzeige |

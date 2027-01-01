@@ -84,5 +84,8 @@
   "missionRunning": "Begun",
   "begin": "Begin",
   "beginAgain": "Start again",
-  "gotIt": "Got it"
+  "gotIt": "Got it",
+  "soundOn": "Sound on",
+  "soundOff": "Sound off",
+  "statistics": "Statistics"
 }

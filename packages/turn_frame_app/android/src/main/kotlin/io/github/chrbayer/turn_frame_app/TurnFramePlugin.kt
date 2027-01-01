@@ -11,24 +11,32 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.PluginRegistry
 import java.io.IOException
 
-/** Saves a file where the player likes. */
+/** Saves a file where the player likes, and has [Music] played. */
 class TurnFramePlugin :
     FlutterPlugin,
     ActivityAware,
     MethodChannel.MethodCallHandler,
     PluginRegistry.ActivityResultListener {
     private var channel: MethodChannel? = null
+    private var audio: MethodChannel? = null
+    private var music: Music? = null
     private var binding: ActivityPluginBinding? = null
     private var waiting: MethodChannel.Result? = null
     private var data = ByteArray(0)
 
     override fun onAttachedToEngine(engine: FlutterPlugin.FlutterPluginBinding) {
         channel = MethodChannel(engine.binaryMessenger, "turn_frame/files").also { it.setMethodCallHandler(this) }
+        val player = Music(engine.applicationContext).also { music = it }
+        audio = MethodChannel(engine.binaryMessenger, "turn_frame/audio").also { it.setMethodCallHandler(player) }
     }
 
     override fun onDetachedFromEngine(engine: FlutterPlugin.FlutterPluginBinding) {
         channel?.setMethodCallHandler(null)
         channel = null
+        audio?.setMethodCallHandler(null)
+        audio = null
+        music?.release()
+        music = null
     }
 
     override fun onAttachedToActivity(activity: ActivityPluginBinding) {

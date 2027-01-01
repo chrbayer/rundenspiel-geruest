@@ -53,5 +53,8 @@
   "missionRunning": "Begonnen",
   "begin": "Beginnen",
   "beginAgain": "Neu beginnen",
-  "gotIt": "Verstanden"
+  "gotIt": "Verstanden",
+  "soundOn": "Ton einschalten",
+  "soundOff": "Ton ausschalten",
+  "statistics": "Statistik"
 }
