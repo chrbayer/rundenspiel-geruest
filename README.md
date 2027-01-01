@@ -28,7 +28,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | `TicketStore` | Speicher, üblicher Server | Tickets, letzter Name und Server |
 | `Settings`, `SettingsSheet` | `Toggle`s, `Level`s und `OneOf`s mit Schlüssel, Abschnitte | Speichern, Schalter, Schieberegler |
 | `LookChoice`, `LookSetting` | Schlüssel, Vorgabe, helle und dunkle Farben (`theme`, `darkTheme`) | Auswahl System, Hell, Dunkel; `modeIn` für `themeMode` |
-| `SoundEffects`, `SoundButton` | `assets/sounds/<Name>.wav`, wann was zu hören ist | Abspielen, Lautstärke, Stummschalten |
+| `SoundEffects`, `SoundButton` | `assets/sounds/<Name>.wav`, wann was zu hören ist | Abspielen, Lautstärke, Knöpfe zum Stummschalten von allem und nur der Musik |
 | `Music` | `Track`s (`assets/music/ogg` und `mp3`), was die Karte gerade zeigt | Überblenden, Pause im Hintergrund, Rücksicht auf andere Apps, lückenlose Schleifen auf Android |
 | `ResultPage`, `StatsPage`, `CurveChart` | Bild, Texte, Zahlen, was die Knöpfe tun | Aufbau, Kurven, Auswahl des Spielers |
 | `ManualPage`, `ManualChapter` | Kapitel, Symbole, Bilder | Aufbau, Aufschlagen an einer Stelle (`startsHere`) |

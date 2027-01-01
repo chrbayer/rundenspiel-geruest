@@ -87,6 +87,8 @@
   "gotIt": "Got it",
   "soundOn": "Sound on",
   "soundOff": "Sound off",
+  "musicOn": "Music on",
+  "musicOff": "Music off",
   "statistics": "Statistics",
   "alerts": "Notify me about online games",
   "alertsWhat": "When it is your turn, somebody joins your game or it starts.",

@@ -197,6 +197,27 @@ void main() {
     expect(second.level(mapLevel), 0.3);
   });
 
+  testWidgets('the music has a button of its own', (t) async {
+    await t.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: FrameLocalizations.localizationsDelegates,
+        home: Scaffold(body: SoundButton(settings, all, music: musicOn)),
+      ),
+    );
+    await t.tap(find.byIcon(Icons.music_note));
+    await t.pump();
+    expect((settings[all], settings[musicOn]), (true, false));
+    await t.tap(find.byIcon(Icons.music_off));
+    await t.pump();
+    expect(settings[musicOn], true);
+    // Without sound it can't be used, but what was chosen stays.
+    await t.tap(find.byIcon(Icons.volume_up));
+    await t.pump();
+    await t.tap(find.byIcon(Icons.music_off));
+    await t.pump();
+    expect((settings[all], settings[musicOn]), (false, true));
+  });
+
   for (final size in const [Size(360, 640), Size(800, 360), Size(1280, 720)]) {
     testWidgets('the end and its numbers fit on $size', (t) async {
       t.view

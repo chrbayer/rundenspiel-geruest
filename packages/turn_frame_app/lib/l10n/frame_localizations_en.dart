@@ -203,6 +203,12 @@ class FrameLocalizationsEn extends FrameLocalizations {
   String get soundOff => 'Sound off';
 
   @override
+  String get musicOn => 'Music on';
+
+  @override
+  String get musicOff => 'Music off';
+
+  @override
   String get statistics => 'Statistics';
 
   @override

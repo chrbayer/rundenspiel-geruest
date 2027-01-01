@@ -203,6 +203,12 @@ class FrameLocalizationsDe extends FrameLocalizations {
   String get soundOff => 'Ton ausschalten';
 
   @override
+  String get musicOn => 'Musik einschalten';
+
+  @override
+  String get musicOff => 'Musik ausschalten';
+
+  @override
   String get statistics => 'Statistik';
 
   @override

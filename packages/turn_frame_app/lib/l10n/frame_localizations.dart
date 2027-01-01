@@ -431,6 +431,18 @@ abstract class FrameLocalizations {
   /// **'Sound off'**
   String get soundOff;
 
+  /// No description provided for @musicOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Music on'**
+  String get musicOn;
+
+  /// No description provided for @musicOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Music off'**
+  String get musicOff;
+
   /// No description provided for @statistics.
   ///
   /// In en, this message translates to:

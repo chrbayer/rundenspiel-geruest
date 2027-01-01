@@ -67,11 +67,23 @@ class SoundEffects {
   }
 }
 
-/// Switches all sounds off and on with one tap.
+/// Switches all sounds off and on with one tap, and below that only the music.
 class SoundButton extends StatelessWidget {
-  const SoundButton(this.settings, this.on, {super.key, this.color});
+  const SoundButton(
+    this.settings,
+    this.on, {
+    super.key,
+    this.music,
+    this.color,
+  });
+
   final Settings settings;
+
+  /// The switch for everything that can be heard.
   final Toggle on;
+
+  /// The switch for the music; without it there is only one button.
+  final Toggle? music;
   final Color? color;
 
   @override
@@ -79,11 +91,29 @@ class SoundButton extends StatelessWidget {
     listenable: settings,
     builder: (context, _) {
       final l = FrameLocalizations.of(context);
-      return IconButton(
-        icon: Icon(settings[on] ? Icons.volume_up : Icons.volume_off),
+      final sound = settings[on];
+      final all = IconButton(
+        icon: Icon(sound ? Icons.volume_up : Icons.volume_off),
         color: color,
-        tooltip: settings[on] ? l.soundOff : l.soundOn,
+        tooltip: sound ? l.soundOff : l.soundOn,
         onPressed: () => settings.toggle(on),
+      );
+      final music = this.music;
+      if (music == null) return all;
+      final plays = sound && settings[music];
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          all,
+          IconButton(
+            icon: Icon(plays ? Icons.music_note : Icons.music_off),
+            color: color,
+            disabledColor: color?.withValues(alpha: 0.4),
+            tooltip: plays ? l.musicOff : l.musicOn,
+            // Without any sound it would change nothing that can be heard.
+            onPressed: sound ? () => settings.toggle(music) : null,
+          ),
+        ],
       );
     },
   );
