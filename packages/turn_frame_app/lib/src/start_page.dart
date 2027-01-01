@@ -1,0 +1,267 @@
+import 'package:material_ui/material_ui.dart';
+
+import '../l10n/frame_localizations.dart';
+import 'dialogs.dart';
+
+/// The first page of a game: a picture with the name, and everything else
+/// below it in one column.
+class StartPage extends StatelessWidget {
+  const StartPage({super.key, required this.banner, required this.children});
+  final Widget banner;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    body: ListView(
+      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom),
+      children: [
+        banner,
+        SafeArea(
+          top: false,
+          bottom: false,
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 560),
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: children,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// The name and version of the game on a picture over the whole width.
+class TitleBanner extends StatelessWidget {
+  const TitleBanner({
+    super.key,
+    required this.title,
+    required this.style,
+    required this.version,
+    required this.picture,
+    this.color = Colors.white,
+    this.leading,
+    this.action,
+  });
+
+  final String title, version;
+  final TextStyle? style;
+
+  /// Fills the banner and also reaches below the status bar.
+  final Widget picture;
+
+  /// Of the version, which has to be readable on the picture.
+  final Color color;
+
+  /// In the corners at the top.
+  final Widget? leading, action;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    final height = (MediaQuery.sizeOf(context).height * 0.36).clamp(
+      170.0,
+      360.0,
+    );
+    return SizedBox(
+      height: height + top,
+      child: Stack(
+        children: [
+          Positioned.fill(child: picture),
+          Padding(
+            padding: EdgeInsets.only(top: top),
+            child: Stack(
+              children: [
+                Align(
+                  alignment: const Alignment(0, -0.85),
+                  // Beside the buttons, also on small phones.
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: leading == null && action == null ? 20 : 52,
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(title.toUpperCase(), style: style),
+                    ),
+                  ),
+                ),
+                if (leading != null)
+                  Positioned(top: 4, left: 4, child: leading!),
+                if (action != null)
+                  Positioned(top: 4, right: 4, child: action!),
+                Positioned(
+                  right: 12,
+                  bottom: 6,
+                  child: Text(
+                    version,
+                    style: Theme.of(context).textTheme.labelSmall
+                        ?.copyWith(color: color.withValues(alpha: 0.75)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A new game, and before that the last one if it can go on.
+class PlayButtons extends StatelessWidget {
+  const PlayButtons({super.key, required this.onNew, this.last, this.onResume});
+
+  final VoidCallback onNew;
+
+  /// What the last game is called; null if there is none.
+  final String? last;
+  final VoidCallback? onResume;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = FrameLocalizations.of(context);
+    final theme = Theme.of(context);
+    final last = this.last;
+    if (last == null) {
+      return FilledButton.icon(
+        onPressed: onNew,
+        icon: const Icon(Icons.add),
+        label: Text(l.newGame),
+        style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FilledButton.icon(
+          onPressed: onResume,
+          icon: const Icon(Icons.play_arrow),
+          label: Column(
+            children: [
+              Text(l.resumeGame),
+              Text(
+                last,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onPrimary,
+                ),
+              ),
+            ],
+          ),
+          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(64)),
+        ),
+        const SizedBox(height: 12),
+        MenuButton(icon: Icons.add, label: l.newGame, onPressed: onNew),
+      ],
+    );
+  }
+}
+
+/// One of the ways from the start page into a game.
+class MenuButton extends StatelessWidget {
+  const MenuButton({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+  });
+
+  final IconData icon;
+  final String label;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    onPressed: onPressed,
+    icon: Icon(icon),
+    label: Text(label),
+    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+  );
+}
+
+/// A game in the list of [SavedGames].
+class SavedGame {
+  const SavedGame({
+    required this.title,
+    this.subtitle,
+    required this.onOpen,
+    required this.onDelete,
+  });
+
+  final String title;
+  final String? subtitle;
+  final VoidCallback onOpen;
+
+  /// The player has confirmed it.
+  final VoidCallback onDelete;
+}
+
+class SavedGames extends StatelessWidget {
+  const SavedGames(this.games, {super.key});
+
+  /// Null until they are known.
+  final List<SavedGame>? games;
+
+  Future<void> _delete(BuildContext context, SavedGame game) async {
+    final l = FrameLocalizations.of(context);
+    final sure = await confirm(
+      context,
+      title: l.deleteGameQuestion,
+      text: game.title,
+      action: l.delete,
+    );
+    if (sure) game.onDelete();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = FrameLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.savedGames, style: Theme.of(context).textTheme.titleMedium),
+        const SizedBox(height: 8),
+        if (games?.isEmpty ?? false) Text(l.noSavedGames),
+        for (final game in games ?? const <SavedGame>[])
+          Card(
+            child: ListTile(
+              title: Text(game.title),
+              subtitle: game.subtitle == null ? null : Text(game.subtitle!),
+              onTap: game.onOpen,
+              trailing: IconButton(
+                icon: const Icon(Icons.delete_outline),
+                tooltip: l.deleteGame,
+                onPressed: () => _delete(context, game),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// The small links at the end of the start page.
+class PageLinks extends StatelessWidget {
+  const PageLinks(this.links, {super.key});
+  final List<(IconData icon, String label, VoidCallback onPressed)> links;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    spacing: 8,
+    children: [
+      for (final (icon, label, onPressed) in links)
+        TextButton.icon(
+          icon: Icon(icon),
+          label: Text(label),
+          onPressed: onPressed,
+        ),
+    ],
+  );
+}

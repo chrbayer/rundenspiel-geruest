@@ -208,6 +208,156 @@ abstract class FrameLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a name.'**
   String get nameMissing;
+
+  /// No description provided for @newGame.
+  ///
+  /// In en, this message translates to:
+  /// **'New game'**
+  String get newGame;
+
+  /// No description provided for @resumeGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get resumeGame;
+
+  /// No description provided for @savedGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved games'**
+  String get savedGames;
+
+  /// No description provided for @noSavedGames.
+  ///
+  /// In en, this message translates to:
+  /// **'No games yet.'**
+  String get noSavedGames;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @deleteGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete game'**
+  String get deleteGame;
+
+  /// No description provided for @deleteGameQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this game for good?'**
+  String get deleteGameQuestion;
+
+  /// No description provided for @playOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Play online'**
+  String get playOnline;
+
+  /// No description provided for @online.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get online;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @removeGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from list'**
+  String get removeGame;
+
+  /// No description provided for @removeGameQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Without the link to your place you cannot return to this game.'**
+  String get removeGameQuestion;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @connecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting …'**
+  String get connecting;
+
+  /// No description provided for @statusGone.
+  ///
+  /// In en, this message translates to:
+  /// **'No longer on the server'**
+  String get statusGone;
+
+  /// No description provided for @manual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get manual;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @licenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Licenses'**
+  String get licenses;
+
+  /// No description provided for @backUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up games'**
+  String get backUp;
+
+  /// No description provided for @backUpWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'The file contains your saved games and your places in online games. Whoever has it can play instead of you. Do not share it.'**
+  String get backUpWarning;
+
+  /// No description provided for @backUpDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backed up'**
+  String get backUpDone;
+
+  /// No description provided for @backUpFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup could not be saved.'**
+  String get backUpFailed;
+
+  /// No description provided for @restore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore backup'**
+  String get restore;
+
+  /// No description provided for @restored.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =0{Everything was here already.} =1{1 game taken over.} other{{n} games taken over.}}'**
+  String restored(int n);
+
+  /// No description provided for @restoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a readable backup.'**
+  String get restoreFailed;
 }
 
 class _FrameLocalizationsDelegate

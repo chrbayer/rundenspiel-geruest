@@ -25,5 +25,37 @@
   "serverOwnHint": "You can also run a server of your own and enter it here.",
   "serverUsual": "Back to the usual server",
   "yourName": "Your name",
-  "nameMissing": "Please enter a name."
+  "nameMissing": "Please enter a name.",
+  "newGame": "New game",
+  "resumeGame": "Continue",
+  "savedGames": "Saved games",
+  "noSavedGames": "No games yet.",
+  "delete": "Delete",
+  "deleteGame": "Delete game",
+  "deleteGameQuestion": "Delete this game for good?",
+  "playOnline": "Play online",
+  "online": "Online",
+  "refresh": "Refresh",
+  "removeGame": "Remove from list",
+  "removeGameQuestion": "Without the link to your place you cannot return to this game.",
+  "remove": "Remove",
+  "connecting": "Connecting …",
+  "statusGone": "No longer on the server",
+  "manual": "Manual",
+  "settings": "Settings",
+  "licenses": "Licenses",
+  "backUp": "Back up games",
+  "backUpWarning": "The file contains your saved games and your places in online games. Whoever has it can play instead of you. Do not share it.",
+  "backUpDone": "Backed up",
+  "backUpFailed": "The backup could not be saved.",
+  "restore": "Restore backup",
+  "restored": "{n, plural, =0{Everything was here already.} =1{1 game taken over.} other{{n} games taken over.}}",
+  "@restored": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "restoreFailed": "This is not a readable backup."
 }

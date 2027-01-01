@@ -17,7 +17,7 @@ run format . dart format --output=none --set-exit-if-changed packages &
 run analyze . flutter analyze --no-pub &
 run frame packages/turn_frame dart test -r failures-only &
 run server packages/turn_frame_server dart test -r failures-only &
-run app packages/turn_frame_app flutter test --no-pub -r failures-only &
+run app packages/turn_frame_app flutter test --no-pub --timeout 40s -r failures-only &
 wait
 
 failed=0

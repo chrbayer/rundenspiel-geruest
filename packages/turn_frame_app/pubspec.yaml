@@ -7,6 +7,7 @@ environment:
   sdk: ^3.14.0
 
 dependencies:
+  file_selector: ^1.1.0
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -14,6 +15,7 @@ dependencies:
   intl: any
   material_ui: ^1.1.0
   qr: ^4.0.1
+  shared_preferences: ^2.5.6
   turn_frame:
     path: ../turn_frame
 
@@ -25,3 +27,8 @@ dev_dependencies:
 
 flutter:
   generate: true
+  plugin:
+    platforms:
+      android:
+        package: io.github.chrbayer.turn_frame_app
+        pluginClass: TurnFramePlugin

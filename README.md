@@ -5,7 +5,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | Paket | Inhalt | Lizenz |
 |---|---|---|
 | `packages/turn_frame` | reines Dart: Links, Serveradressen, Rechtliches, Anfragen an den Server | GPL-3.0 |
-| `packages/turn_frame_app` | Flutter: gemeinsame Seiten und Bausteine, mit eigenen Texten (Deutsch, Englisch) | GPL-3.0 |
+| `packages/turn_frame_app` | Flutter: Startseite, Einstellungen, Anleitung, Datensicherung, Online-Liste, Formulare und Rückfragen, mit eigenen Texten (Deutsch, Englisch); für Android ein kleines Plugin zum Speichern von Dateien | GPL-3.0 |
 | `packages/turn_frame_server` | Einstellungen aus der Umgebung, Bremse gegen Raten, Start und Ende | AGPL-3.0 |
 
 ## Regeln
@@ -16,6 +16,19 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 - **Die Geschichte wird nie umgeschrieben,** sonst lassen sich alte Fassungen der Spiele nicht mehr bauen.
 - Vor jedem Commit `./check.sh`. Eine Änderung zählt erst, wenn auch die Tests beider Spiele damit bestehen. Freigeben tut sie Christoph.
 - Bezeichner, Kommentare und Commits auf Englisch, Dokumente auf Deutsch.
+
+## Was das Spiel liefert
+
+| Baustein | vom Spiel | vom Gerüst |
+|---|---|---|
+| `StartPage`, `TitleBanner`, `PlayButtons`, `SavedGames`, `PageLinks` | Bild, Schrift, Namen der Partien, Ziele der Knöpfe | Aufbau, Reihenfolge, Rückfragen |
+| `OnlineGames`, `OnlineWays` | Abfrage am Server, Beschreibung einer Partie, Seiten | Abfragen im Takt, wartende Partien zuerst, Rückweg zur Startseite |
+| `TicketStore` | Speicher, üblicher Server | Tickets, letzter Name und Server |
+| `Settings`, `SettingsSheet` | `Toggle`s mit Schlüssel, Abschnitte | Speichern, Anzeige |
+| `ManualPage`, `ManualChapter` | Kapitel, Symbole, Bilder | Aufbau, Aufschlagen an einer Stelle (`startsHere`) |
+| `Backup` | Kennung der Datei, Teile (`BackupPart`) | Datei, Warnung, Meldungen |
+
+Für Tests gibt es `package:turn_frame_app/testing.dart` (`MemoryStorage`).
 
 ## Einbinden
 

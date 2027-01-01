@@ -69,4 +69,90 @@ class FrameLocalizationsEn extends FrameLocalizations {
 
   @override
   String get nameMissing => 'Please enter a name.';
+
+  @override
+  String get newGame => 'New game';
+
+  @override
+  String get resumeGame => 'Continue';
+
+  @override
+  String get savedGames => 'Saved games';
+
+  @override
+  String get noSavedGames => 'No games yet.';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get deleteGame => 'Delete game';
+
+  @override
+  String get deleteGameQuestion => 'Delete this game for good?';
+
+  @override
+  String get playOnline => 'Play online';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get removeGame => 'Remove from list';
+
+  @override
+  String get removeGameQuestion =>
+      'Without the link to your place you cannot return to this game.';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get connecting => 'Connecting …';
+
+  @override
+  String get statusGone => 'No longer on the server';
+
+  @override
+  String get manual => 'Manual';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get licenses => 'Licenses';
+
+  @override
+  String get backUp => 'Back up games';
+
+  @override
+  String get backUpWarning =>
+      'The file contains your saved games and your places in online games. Whoever has it can play instead of you. Do not share it.';
+
+  @override
+  String get backUpDone => 'Backed up';
+
+  @override
+  String get backUpFailed => 'The backup could not be saved.';
+
+  @override
+  String get restore => 'Restore backup';
+
+  @override
+  String restored(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n games taken over.',
+      one: '1 game taken over.',
+      zero: 'Everything was here already.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreFailed => 'This is not a readable backup.';
 }

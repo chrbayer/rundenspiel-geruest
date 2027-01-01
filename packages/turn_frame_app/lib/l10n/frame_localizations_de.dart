@@ -69,4 +69,90 @@ class FrameLocalizationsDe extends FrameLocalizations {
 
   @override
   String get nameMissing => 'Bitte einen Namen eingeben.';
+
+  @override
+  String get newGame => 'Neues Spiel';
+
+  @override
+  String get resumeGame => 'Weiterspielen';
+
+  @override
+  String get savedGames => 'Gespeicherte Spiele';
+
+  @override
+  String get noSavedGames => 'Noch keine Spiele.';
+
+  @override
+  String get delete => 'Löschen';
+
+  @override
+  String get deleteGame => 'Spiel löschen';
+
+  @override
+  String get deleteGameQuestion => 'Dieses Spiel endgültig löschen?';
+
+  @override
+  String get playOnline => 'Online spielen';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get refresh => 'Aktualisieren';
+
+  @override
+  String get removeGame => 'Aus der Liste entfernen';
+
+  @override
+  String get removeGameQuestion =>
+      'Ohne den Link zu deinem Platz kommst du nicht mehr in dieses Spiel.';
+
+  @override
+  String get remove => 'Entfernen';
+
+  @override
+  String get connecting => 'Verbinde …';
+
+  @override
+  String get statusGone => 'Nicht mehr auf dem Server';
+
+  @override
+  String get manual => 'Anleitung';
+
+  @override
+  String get settings => 'Einstellungen';
+
+  @override
+  String get licenses => 'Lizenzen';
+
+  @override
+  String get backUp => 'Spiele sichern';
+
+  @override
+  String get backUpWarning =>
+      'Die Datei enthält deine gespeicherten Spiele und die Plätze deiner Online-Spiele. Wer sie hat, kann an deiner Stelle spielen. Gib sie nicht weiter.';
+
+  @override
+  String get backUpDone => 'Gesichert';
+
+  @override
+  String get backUpFailed => 'Die Sicherung konnte nicht gespeichert werden.';
+
+  @override
+  String get restore => 'Sicherung einlesen';
+
+  @override
+  String restored(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Spiele übernommen.',
+      one: '1 Spiel übernommen.',
+      zero: 'Alles war schon da.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get restoreFailed => 'Das ist keine lesbare Sicherung.';
 }
