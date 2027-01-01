@@ -1,3 +1,5 @@
+import 'package:flutter/services.dart';
+
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -137,5 +139,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(QrView), findsOneWidget);
     expect(find.text('Link kopieren'), findsOneWidget);
+  });
+
+  testWidgets('a text is passed on to another app', (tester) async {
+    final shared = <String>[];
+    final before = shareText;
+    shareText = (text) async => shared.add(text);
+    addTearDown(() => shareText = before);
+    await open(tester, const Scaffold(body: ShareButton('Komm: link')));
+    await tester.tap(find.text('Teilen'));
+    expect(shared, ['Komm: link']);
+  });
+
+  testWidgets('the navigation bar fits what is behind it', (tester) async {
+    Future<Brightness?> icons(Brightness theme, [Color? background]) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          key: UniqueKey(),
+          theme: ThemeData(brightness: theme),
+          builder: (_, child) => SystemBar(child: child!),
+          home: background == null
+              ? const Scaffold()
+              : SystemBar(background: background, child: const Scaffold()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return SystemChrome.latestStyle?.systemNavigationBarIconBrightness;
+    }
+
+    expect(await icons(Brightness.dark), Brightness.light);
+    expect(await icons(Brightness.light), Brightness.dark);
+    expect(await icons(Brightness.light, Colors.black), Brightness.light);
+    // The bar at the top still goes by the theme.
+    expect(SystemChrome.latestStyle?.statusBarIconBrightness, Brightness.dark);
   });
 }

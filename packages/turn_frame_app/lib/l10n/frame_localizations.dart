@@ -113,6 +113,12 @@ abstract class FrameLocalizations {
   /// **'Copy link'**
   String get copyLink;
 
+  /// No description provided for @share.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get share;
+
   /// No description provided for @copied.
   ///
   /// In en, this message translates to:

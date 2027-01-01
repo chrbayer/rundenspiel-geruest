@@ -36,6 +36,21 @@ class CopyButton extends StatelessWidget {
   }
 }
 
+/// Passes [text] on to an app of the player's choice. Only where [canShare].
+class ShareButton extends StatelessWidget {
+  const ShareButton(this.text, {super.key});
+
+  /// What the other person reads, with the link in it.
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => OutlinedButton.icon(
+    icon: const Icon(Icons.share),
+    label: Text(FrameLocalizations.of(context).share),
+    onPressed: () => shareText(text),
+  );
+}
+
 /// Shows the link to a seat, for another device or another person.
 Future<void> shareTicket(BuildContext context, String title, GameLink link) =>
     showDialog<void>(

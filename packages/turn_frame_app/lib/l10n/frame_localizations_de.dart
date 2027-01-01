@@ -19,6 +19,9 @@ class FrameLocalizationsDe extends FrameLocalizations {
   String get copyLink => 'Link kopieren';
 
   @override
+  String get share => 'Teilen';
+
+  @override
   String get copied => 'Kopiert';
 
   @override

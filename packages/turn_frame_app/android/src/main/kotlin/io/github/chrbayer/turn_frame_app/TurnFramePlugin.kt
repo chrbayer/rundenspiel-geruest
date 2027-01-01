@@ -3,6 +3,9 @@ package io.github.chrbayer.turn_frame_app
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.graphics.Color
+import android.os.Build
+import android.view.Window
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
 import io.flutter.embedding.engine.plugins.activity.ActivityPluginBinding
@@ -44,6 +47,7 @@ class TurnFramePlugin :
     }
 
     override fun onAttachedToActivity(activity: ActivityPluginBinding) {
+        followGame(activity.activity.window)
         binding = activity.also { it.addActivityResultListener(this) }
         alerts?.attach(activity)
     }
@@ -64,6 +68,15 @@ class TurnFramePlugin :
             "share" -> share(call.arguments as String, result)
             else -> result.notImplemented()
         }
+    }
+
+    /**
+     * Since Android 15 the navigation bar is as bright as the window was at the start, which goes by
+     * the device. Once a color was set, whatever it is, the bar follows the wishes of the game.
+     */
+    private fun followGame(window: Window) {
+        @Suppress("DEPRECATION")
+        if (Build.VERSION.SDK_INT >= 35) window.navigationBarColor = Color.TRANSPARENT
     }
 
     /** Lets the player choose the app that gets [text]. */

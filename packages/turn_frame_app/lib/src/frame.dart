@@ -2,19 +2,21 @@ import 'package:flutter/widgets.dart';
 import 'package:turn_frame/client.dart';
 
 import 'alerts.dart';
+import 'system_bar.dart';
 
 /// What the shared pages have to know about the game. Belongs above the
 /// navigator, so into the `builder` of the app.
 class Frame extends InheritedWidget {
-  const Frame({
+  Frame({
     super.key,
     required this.openApi,
     required this.refusal,
     required this.publicServer,
     Uri? usualServer,
     this.alerts,
-    required super.child,
-  }) : usualServer = usualServer ?? publicServer;
+    required Widget child,
+  }) : usualServer = usualServer ?? publicServer,
+       super(child: SystemBar(child: child));
 
   /// How servers are reached.
   final FrameApi Function(Uri server) openApi;
