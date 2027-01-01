@@ -185,6 +185,23 @@ class FrameLocalizationsDe extends FrameLocalizations {
   }
 
   @override
+  String get missions => 'Missionen';
+
+  @override
+  String get missionsNew => 'Neu hier? Die Übungen zeigen dir das Spiel.';
+
+  @override
+  String get exercises => 'Übungen';
+
+  @override
+  String get campaigns => 'Kampagnen';
+
+  @override
+  String missionsDone(int n, int all) {
+    return '$n von $all geschafft';
+  }
+
+  @override
   String get missionDone => 'Geschafft';
 
   @override

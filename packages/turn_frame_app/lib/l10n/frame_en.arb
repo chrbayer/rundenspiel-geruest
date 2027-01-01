@@ -81,6 +81,12 @@
       }
     }
   },
+  "missions": "Missions",
+  "missionsNew": "New here? The exercises show you the game.",
+  "exercises": "Exercises",
+  "campaigns": "Campaigns",
+  "missionsDone": "{n} of {all} completed",
+  "@missionsDone": {"placeholders": {"n": {"type": "int"}, "all": {"type": "int"}}},
   "missionDone": "Done",
   "missionRunning": "Begun: {state}",
   "@missionRunning": {"placeholders": {"state": {"type": "String"}}},

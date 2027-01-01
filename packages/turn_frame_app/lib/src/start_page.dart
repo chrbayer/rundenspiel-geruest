@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/frame_localizations.dart';
 import 'awards.dart';
 import 'dialogs.dart';
+import 'online_games.dart';
 
 /// The first page of a game: a picture with the name, and everything else
 /// below it in one column. The order is the same in all games.
@@ -20,7 +21,7 @@ class StartPage extends StatelessWidget {
   /// Mostly a [TitleBanner].
   final Widget banner;
 
-  /// All ways into a game.
+  /// All ways into a game: an [OnlineGames] with the [PlayMenu].
   final Widget play;
 
   /// Mostly an [AwardStrip].
@@ -198,6 +199,53 @@ class PlayButtons extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         MenuButton(icon: Icons.add, label: l.newGame, onPressed: onNew),
+      ],
+    );
+  }
+}
+
+/// The ways into a game on this device. Which buttons there are, and in which
+/// order, is the same in all games; a game only tells where they lead.
+class PlayMenu extends StatelessWidget {
+  const PlayMenu({
+    super.key,
+    required this.onNew,
+    this.last,
+    required this.onMissions,
+    this.isNew = false,
+    this.others = const [],
+  });
+
+  final VoidCallback onNew;
+
+  /// The one played last that can go on; null if there is none.
+  final SavedGame? last;
+
+  /// Shows the [MissionsHome].
+  final VoidCallback onMissions;
+
+  /// Whether the player has never played, and is shown the exercises.
+  final bool isNew;
+
+  /// Other kinds of games with rules of their own.
+  final List<(IconData icon, String label, VoidCallback onPressed)> others;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = FrameLocalizations.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: 12,
+      children: [
+        PlayButtons(onNew: onNew, last: last),
+        MenuButton(
+          icon: Icons.flag_outlined,
+          label: l.missions,
+          invitation: isNew ? l.missionsNew : null,
+          onPressed: onMissions,
+        ),
+        for (final (icon, label, onPressed) in others)
+          MenuButton(icon: icon, label: label, onPressed: onPressed),
       ],
     );
   }

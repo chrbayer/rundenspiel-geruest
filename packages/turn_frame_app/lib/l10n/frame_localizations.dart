@@ -395,6 +395,36 @@ abstract class FrameLocalizations {
   /// **'{n, plural, =1{New award} other{New awards}}'**
   String newAwards(int n);
 
+  /// No description provided for @missions.
+  ///
+  /// In en, this message translates to:
+  /// **'Missions'**
+  String get missions;
+
+  /// No description provided for @missionsNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New here? The exercises show you the game.'**
+  String get missionsNew;
+
+  /// No description provided for @exercises.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercises'**
+  String get exercises;
+
+  /// No description provided for @campaigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns'**
+  String get campaigns;
+
+  /// No description provided for @missionsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all} completed'**
+  String missionsDone(int n, int all);
+
   /// No description provided for @missionDone.
   ///
   /// In en, this message translates to:

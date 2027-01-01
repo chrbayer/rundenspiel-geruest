@@ -40,7 +40,7 @@ class OnlineGames<T extends Object, A extends FrameApi> extends StatefulWidget {
     required this.describe,
     required this.game,
     required this.ways,
-    this.menu = const [],
+    required this.menu,
     this.options = const [],
     this.onReturn,
   });
@@ -56,7 +56,7 @@ class OnlineGames<T extends Object, A extends FrameApi> extends StatefulWidget {
 
   /// The page with all ways into an online game.
   final WidgetBuilder ways;
-  final List<Widget> menu;
+  final PlayMenu menu;
 
   /// Above the list, if there are any games.
   final List<Widget> options;
@@ -201,7 +201,8 @@ class _OnlineGamesState<T extends Object, A extends FrameApi>
             ],
           ),
         ),
-        ...widget.menu,
+        widget.menu,
+        const SizedBox(height: 12),
         MenuButton(
           icon: Icons.public,
           label: l.playOnline,

@@ -262,6 +262,117 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  testWidgets('the start page leads to all missions by one button', (
+    tester,
+  ) async {
+    begin();
+    var opened = 0;
+    await open(
+      tester,
+      PlayMenu(
+        onNew: () {},
+        onMissions: () => opened++,
+        isNew: true,
+        others: [(Icons.bolt, 'Gefecht', () {})],
+      ),
+    );
+    expect(find.textContaining('Neu hier?'), findsOneWidget);
+    final tops = [
+      for (final label in ['Neues Spiel', 'Missionen', 'Gefecht'])
+        tester.getTopLeft(find.text(label)).dy,
+    ];
+    expect(tops, [...tops]..sort());
+    await tap(tester, find.text('Missionen'));
+    expect(opened, 1);
+  });
+
+  Widget missionsHome({bool isNew = false, int? start, bool isKnown = true}) =>
+      MissionsHome(
+        isNew: isNew,
+        start: start,
+        exercises: isKnown
+            ? MissionsArea(
+                about: 'Zum Lernen',
+                children: [
+                  MissionGroupView(
+                    MissionGroup(title: 'Basis', missions: [mission('A', [])]),
+                  ),
+                ],
+              )
+            : null,
+        campaigns: MissionsArea(
+          about: 'Geschichten',
+          children: [
+            CampaignCard(
+              picture: const SizedBox(),
+              title: 'Die erste',
+              rules: 'Regeln: Basis',
+              about: 'Worum es geht',
+              done: 2,
+              all: 7,
+              onTap: () {},
+            ),
+            CampaignCard(
+              picture: const SizedBox(),
+              title: 'Die zweite',
+              about: 'Worum es geht',
+              done: 2,
+              all: 9,
+              hasStars: true,
+              onTap: () {},
+            ),
+          ],
+        ),
+        others: const [
+          (
+            'Eigene',
+            MissionsArea(about: 'Gebautes', ifEmpty: 'Nichts', children: []),
+          ),
+        ],
+      );
+
+  testWidgets('exercises come before campaigns and the rest', (tester) async {
+    begin();
+    final context = await open(tester, const SizedBox());
+    unawaited(
+      Navigator.push(
+        context,
+        MaterialPageRoute<void>(builder: (_) => missionsHome(isKnown: false)),
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+    if (context.mounted) Navigator.pop(context);
+    await tester.pump(const Duration(seconds: 1));
+    await open(tester, missionsHome());
+    await tester.pumpAndSettle();
+    final lefts = [
+      for (final name in ['Übungen', 'Kampagnen', 'Eigene'])
+        tester.getTopLeft(find.text(name)).dx,
+    ];
+    expect(lefts, [...lefts]..sort());
+    // Whoever has played before goes on with a story.
+    expect(find.text('Geschichten'), findsOneWidget);
+    expect(find.text('Regeln: Basis'), findsOneWidget);
+    expect(find.text('2 von 7 geschafft'), findsOneWidget);
+    expect(find.text('2 von 9 Sternen'), findsOneWidget);
+    await tap(tester, find.text('Eigene'));
+    expect(find.text('Nichts'), findsOneWidget);
+  });
+
+  for (final (isNew, start, about) in const [
+    (true, null, 'Zum Lernen'),
+    (false, 2, 'Gebautes'),
+  ]) {
+    testWidgets('the missions begin with "$about"', (tester) async {
+      begin();
+      await open(tester, missionsHome(isNew: isNew, start: start));
+      await tester.pumpAndSettle();
+      expect(find.text(about), findsOneWidget);
+    });
+  }
+
   testWidgets('a mission is begun, resumed or begun again', (tester) async {
     begin();
     final calls = <String>[];
@@ -475,7 +586,9 @@ void main() {
   });
 
   group('the start page', () {
-    Widget games({List<Widget> menu = const []}) => SingleChildScrollView(
+    PlayMenu menu() => PlayMenu(onNew: () {}, onMissions: () {});
+
+    Widget games() => SingleChildScrollView(
       child: OnlineGames<Map<String, dynamic>, FrameApi>(
         store: store,
         ask: (api, tickets) async => [
@@ -514,7 +627,7 @@ void main() {
             ),
           ],
         ),
-        menu: menu,
+        menu: menu(),
       ),
     );
 
@@ -525,15 +638,15 @@ void main() {
       await store.add(OnlineTicket(public, 'gone', names: const ['Alt']));
       await open(
         tester,
-        games(menu: [const Text('Menü')]),
+        games(),
         status: {
           'mine': {'name': 'Anna', 'mine': true},
           'other': {'name': 'Ben'},
         },
       );
       double y(String text) => tester.getTopLeft(find.text(text)).dy;
-      expect(y('Anna'), lessThan(y('Menü')));
-      expect(y('Menü'), lessThan(y('Ben')));
+      expect(y('Anna'), lessThan(y('Missionen')));
+      expect(y('Missionen'), lessThan(y('Ben')));
       expect(find.text('Nicht mehr auf dem Server'), findsOneWidget);
 
       // Only a game that could go on is asked about.
@@ -616,25 +729,18 @@ void main() {
             picture: ColoredBox(color: Colors.black),
             leading: Icon(Icons.menu_book),
           ),
-          play: Column(
-            children: [
-              PlayButtons(
-                onNew: () {},
-                last: SavedGame(
-                  title: 'Anna, Computer mit einem ziemlich langen Namen',
-                  progress: 'Runde 5',
-                  savedAt: DateTime(2027),
-                  onOpen: () {},
-                  onDelete: () {},
-                ),
-              ),
-              MenuButton(
-                icon: Icons.school,
-                label: 'Übungen',
-                invitation: 'Neu hier? Dann fang mit diesen Übungen an.',
-                onPressed: () {},
-              ),
-            ],
+          play: PlayMenu(
+            onNew: () {},
+            last: SavedGame(
+              title: 'Anna, Computer mit einem ziemlich langen Namen',
+              progress: 'Runde 5',
+              savedAt: DateTime(2027),
+              onOpen: () {},
+              onDelete: () {},
+            ),
+            onMissions: () {},
+            isNew: true,
+            others: [(Icons.bolt, 'Noch eine Spielart', () {})],
           ),
           awards: AwardStrip(const [], onTap: () {}),
           saved: const SavedGames([]),

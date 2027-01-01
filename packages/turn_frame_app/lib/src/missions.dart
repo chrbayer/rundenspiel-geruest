@@ -422,6 +422,247 @@ class _MissionSheetState extends State<MissionSheet> {
   }
 }
 
+/// The missions of a group below its title.
+class MissionGroupView extends StatelessWidget {
+  const MissionGroupView(this.group, {super.key});
+  final MissionGroup group;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      if (group.title != null || group.about != null)
+        const SizedBox(height: 16),
+      if (group.title case final title?)
+        Semantics(
+          header: true,
+          child: Text(title, style: Theme.of(context).textTheme.titleLarge),
+        ),
+      if (group.about case final about?)
+        Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 6),
+          child: Text(about),
+        ),
+      for (final m in group.missions) MissionCard(m),
+    ],
+  );
+}
+
+/// Everything with a goal, behind one button of the start page: first the
+/// exercises, then the campaigns, then what else a game has.
+class MissionsHome extends StatelessWidget {
+  const MissionsHome({
+    super.key,
+    required this.exercises,
+    required this.campaigns,
+    this.others = const [],
+    required this.isNew,
+    this.start,
+    this.actions = const [],
+  });
+
+  /// Mostly a [MissionsArea] each. Null until they are known.
+  final Widget? exercises, campaigns;
+  final List<(String name, Widget page)> others;
+
+  /// Whoever is new begins with the exercises, all others with the campaigns.
+  final bool isNew;
+
+  /// The area shown first if it is another one, counted from 0.
+  final int? start;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = FrameLocalizations.of(context);
+    final exercises = this.exercises, campaigns = this.campaigns;
+    if (exercises == null || campaigns == null) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l.missions), actions: actions),
+        body: const Center(child: CircularProgressIndicator()),
+      );
+    }
+    final areas = [
+      (l.exercises, exercises),
+      (l.campaigns, campaigns),
+      ...others,
+    ];
+    final color =
+        Theme.of(context).appBarTheme.foregroundColor ??
+        Theme.of(context).colorScheme.onSurface;
+    return DefaultTabController(
+      length: areas.length,
+      initialIndex: start ?? (isNew ? 0 : 1),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text(l.missions),
+          actions: actions,
+          bottom: TabBar(
+            labelColor: color,
+            unselectedLabelColor: color.withValues(alpha: 0.7),
+            indicatorColor: color,
+            dividerColor: Colors.transparent,
+            labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+            tabs: [
+              for (final (name, _) in areas)
+                Tab(child: FittedBox(child: Text(name))),
+            ],
+          ),
+        ),
+        body: SafeArea(
+          child: TabBarView(children: [for (final (_, page) in areas) page]),
+        ),
+      ),
+    );
+  }
+}
+
+/// One area of the [MissionsHome]: some [CampaignCard]s, [MissionCard]s or
+/// [MissionGroupView]s.
+class MissionsArea extends StatelessWidget {
+  const MissionsArea({
+    super.key,
+    required this.about,
+    this.header = const [],
+    required this.children,
+    this.ifEmpty,
+  });
+
+  final String about;
+
+  /// Above [about], such as a filter.
+  final List<Widget> header;
+  final List<Widget> children;
+
+  /// Said if there are no [children].
+  final String? ifEmpty;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 560),
+      child: ListView(
+        // Remembers how far it was scrolled, each on its own.
+        key: PageStorageKey(about),
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+        children: [
+          ...header,
+          if (header.isNotEmpty) const SizedBox(height: 8),
+          Text(about),
+          const SizedBox(height: 4),
+          ...children,
+          if (ifEmpty case final text? when children.isEmpty)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 24),
+              child: Text(text, textAlign: TextAlign.center),
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
+/// A campaign, or several exercises that belong together. Leads to a
+/// [MissionsPage].
+class CampaignCard extends StatelessWidget {
+  const CampaignCard({
+    super.key,
+    required this.picture,
+    required this.title,
+    this.rules,
+    required this.about,
+    required this.done,
+    required this.all,
+    this.hasStars = false,
+    this.invitation,
+    required this.onTap,
+  });
+
+  final Widget picture;
+  final String title, about;
+
+  /// Which rules it is played with.
+  final String? rules;
+
+  /// How many missions, or stars if it [hasStars].
+  final int done, all;
+  final bool hasStars;
+
+  /// For those who have never played, in place of how far they are.
+  final String? invitation;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = FrameLocalizations.of(context);
+    final text = Theme.of(context).textTheme;
+    return PictureCard(
+      height: 150,
+      picture: picture,
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(title, style: text.titleLarge),
+            const SizedBox(height: 4),
+            if (rules case final rules?) ...[
+              RulesLine(rules),
+              const SizedBox(height: 4),
+            ],
+            Text(about),
+            const SizedBox(height: 8),
+            if (invitation case final invitation?)
+              Text(invitation, style: text.titleSmall)
+            else
+              Row(
+                spacing: 6,
+                children: [
+                  if (hasStars)
+                    const Icon(Icons.star, size: 20, color: missionStarColor)
+                  else
+                    Icon(
+                      done == all ? Icons.check_circle : Icons.flag_outlined,
+                      size: 20,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                  Flexible(
+                    child: Text(
+                      hasStars
+                          ? l.missionStars(done, all)
+                          : l.missionsDone(done, all),
+                    ),
+                  ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Which rules something is played with.
+class RulesLine extends StatelessWidget {
+  const RulesLine(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = Theme.of(context).colorScheme.primary;
+    return Row(
+      spacing: 6,
+      children: [
+        Icon(Icons.rule, size: 18, color: color),
+        Flexible(
+          child: Text(text, style: TextStyle(color: color)),
+        ),
+      ],
+    );
+  }
+}
+
 /// A list of missions.
 class MissionsPage extends StatelessWidget {
   const MissionsPage({
@@ -465,21 +706,7 @@ class MissionsPage extends StatelessWidget {
                     children: [
                       ...header,
                       if (intro case final intro?) Text(intro),
-                      for (final group in groups) ...[
-                        if (group.title != null || group.about != null)
-                          const SizedBox(height: 16),
-                        if (group.title case final title?)
-                          Semantics(
-                            header: true,
-                            child: Text(title, style: text.titleLarge),
-                          ),
-                        if (group.about case final about?)
-                          Padding(
-                            padding: const EdgeInsets.only(top: 4, bottom: 6),
-                            child: Text(about),
-                          ),
-                        for (final m in group.missions) MissionCard(m),
-                      ],
+                      for (final group in groups) MissionGroupView(group),
                       if (footer case final footer?)
                         Padding(
                           padding: const EdgeInsets.only(top: 12),
