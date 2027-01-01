@@ -1,0 +1,247 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'frame_localizations_de.dart';
+import 'frame_localizations_en.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of FrameLocalizations
+/// returned by `FrameLocalizations.of(context)`.
+///
+/// Applications need to include `FrameLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/frame_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: FrameLocalizations.localizationsDelegates,
+///   supportedLocales: FrameLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the FrameLocalizations.supportedLocales
+/// property.
+abstract class FrameLocalizations {
+  FrameLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static FrameLocalizations of(BuildContext context) {
+    return Localizations.of<FrameLocalizations>(context, FrameLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<FrameLocalizations> delegate =
+      _FrameLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('de'),
+    Locale('en'),
+  ];
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @copyLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy link'**
+  String get copyLink;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @ticketWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever has this link plays this place. Only give it to the person it belongs to.'**
+  String get ticketWarning;
+
+  /// No description provided for @legal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal notice and privacy'**
+  String get legal;
+
+  /// No description provided for @legalNone.
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not name an operator.'**
+  String get legalNone;
+
+  /// No description provided for @legalServer.
+  ///
+  /// In en, this message translates to:
+  /// **'As stated by {host}'**
+  String legalServer(String host);
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @unreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'The server cannot be reached.'**
+  String get unreachable;
+
+  /// No description provided for @server.
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get server;
+
+  /// No description provided for @serverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. games.example.org or 192.168.1.10:8080'**
+  String get serverHint;
+
+  /// No description provided for @serverInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the address of a server.'**
+  String get serverInvalid;
+
+  /// No description provided for @serverPublic.
+  ///
+  /// In en, this message translates to:
+  /// **'Public server'**
+  String get serverPublic;
+
+  /// No description provided for @serverChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get serverChange;
+
+  /// No description provided for @serverOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can also run a server of your own and enter it here.'**
+  String get serverOwnHint;
+
+  /// No description provided for @serverUsual.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the usual server'**
+  String get serverUsual;
+
+  /// No description provided for @yourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get yourName;
+
+  /// No description provided for @nameMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a name.'**
+  String get nameMissing;
+}
+
+class _FrameLocalizationsDelegate
+    extends LocalizationsDelegate<FrameLocalizations> {
+  const _FrameLocalizationsDelegate();
+
+  @override
+  Future<FrameLocalizations> load(Locale locale) {
+    return SynchronousFuture<FrameLocalizations>(
+      lookupFrameLocalizations(locale),
+    );
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['de', 'en'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_FrameLocalizationsDelegate old) => false;
+}
+
+FrameLocalizations lookupFrameLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'de':
+      return FrameLocalizationsDe();
+    case 'en':
+      return FrameLocalizationsEn();
+  }
+
+  throw FlutterError(
+    'FrameLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

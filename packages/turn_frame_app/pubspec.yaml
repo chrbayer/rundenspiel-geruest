@@ -1,0 +1,27 @@
+name: turn_frame_app
+description: Pages and widgets that the apps of our turn-based games share.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  material_ui: ^1.1.0
+  qr: ^4.0.1
+  turn_frame:
+    path: ../turn_frame
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  http: ^1.7.0
+
+flutter:
+  generate: true

@@ -1,0 +1,11 @@
+name: turn_frame_server
+description: The parts that the servers of our turn-based games have in common.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

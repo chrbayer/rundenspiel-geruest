@@ -1,0 +1,10 @@
+name: turn_frame_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/turn_frame
+  - packages/turn_frame_app
+  - packages/turn_frame_server

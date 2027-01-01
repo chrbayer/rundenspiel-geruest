@@ -1,0 +1,14 @@
+name: turn_frame
+description: What apps and servers of our turn-based games have in common.
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  http: ^1.7.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0

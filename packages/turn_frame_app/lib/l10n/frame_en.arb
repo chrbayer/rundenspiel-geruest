@@ -1,0 +1,29 @@
+{
+  "@@locale": "en",
+  "cancel": "Cancel",
+  "close": "Close",
+  "copyLink": "Copy link",
+  "copied": "Copied",
+  "ticketWarning": "Whoever has this link plays this place. Only give it to the person it belongs to.",
+  "legal": "Legal notice and privacy",
+  "legalNone": "This server does not name an operator.",
+  "legalServer": "As stated by {host}",
+  "@legalServer": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "retry": "Try again",
+  "unreachable": "The server cannot be reached.",
+  "server": "Server",
+  "serverHint": "e.g. games.example.org or 192.168.1.10:8080",
+  "serverInvalid": "Please enter the address of a server.",
+  "serverPublic": "Public server",
+  "serverChange": "Change",
+  "serverOwnHint": "You can also run a server of your own and enter it here.",
+  "serverUsual": "Back to the usual server",
+  "yourName": "Your name",
+  "nameMissing": "Please enter a name."
+}

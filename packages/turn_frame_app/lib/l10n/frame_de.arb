@@ -1,0 +1,22 @@
+{
+  "@@locale": "de",
+  "cancel": "Abbrechen",
+  "close": "Schließen",
+  "copyLink": "Link kopieren",
+  "copied": "Kopiert",
+  "ticketWarning": "Wer diesen Link hat, spielt diesen Platz. Gib ihn nur an die Person weiter, der er gehört.",
+  "legal": "Impressum und Datenschutz",
+  "legalNone": "Dieser Server nennt keinen Betreiber.",
+  "legalServer": "Angaben von {host}",
+  "retry": "Noch einmal versuchen",
+  "unreachable": "Der Server ist nicht erreichbar.",
+  "server": "Server",
+  "serverHint": "z. B. spiele.example.org oder 192.168.1.10:8080",
+  "serverInvalid": "Bitte die Adresse eines Servers eingeben.",
+  "serverPublic": "Öffentlicher Server",
+  "serverChange": "Ändern",
+  "serverOwnHint": "Du kannst auch einen eigenen Server betreiben und hier eintragen.",
+  "serverUsual": "Zurück zum üblichen Server",
+  "yourName": "Dein Name",
+  "nameMissing": "Bitte einen Namen eingeben."
+}
