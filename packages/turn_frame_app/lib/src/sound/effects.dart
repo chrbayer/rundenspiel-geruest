@@ -47,6 +47,13 @@ class SoundEffects {
     output?.call(name, chosen * chosen * loudness);
   }
 
+  /// Ends a sound early if it still plays, such as the tune for a victory.
+  void stop(String name) => unawaited(
+    _players[name]?.stop().catchError(
+      (Object e) => debugPrint('Sound $name does not stop: $e'),
+    ),
+  );
+
   /// A device without working sound must never disturb the game.
   Future<void> _play(String name, double volume) async {
     try {
