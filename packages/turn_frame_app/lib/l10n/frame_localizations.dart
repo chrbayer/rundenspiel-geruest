@@ -404,8 +404,20 @@ abstract class FrameLocalizations {
   /// No description provided for @missionRunning.
   ///
   /// In en, this message translates to:
-  /// **'Begun'**
-  String get missionRunning;
+  /// **'Begun: {state}'**
+  String missionRunning(String state);
+
+  /// No description provided for @missionStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all} stars'**
+  String missionStars(int n, int all);
+
+  /// No description provided for @missionLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Difficulty'**
+  String get missionLevel;
 
   /// No description provided for @begin.
   ///
@@ -418,6 +430,12 @@ abstract class FrameLocalizations {
   /// In en, this message translates to:
   /// **'Start again'**
   String get beginAgain;
+
+  /// No description provided for @beginAgainQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What you have played here so far will be lost.'**
+  String get beginAgainQuestion;
 
   /// No description provided for @gotIt.
   ///

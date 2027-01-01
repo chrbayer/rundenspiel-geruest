@@ -228,45 +228,118 @@ void main() {
     expect(find.text('Neue Erfolge'), findsOneWidget);
   });
 
+  MissionEntry mission(
+    String name,
+    List<String> calls, {
+    String? running,
+    String? locked,
+    bool isDone = false,
+    bool hasStars = false,
+    List<MissionLevel> levels = const [],
+  }) => MissionEntry(
+    title: name,
+    sheetTitle: 'Mission $name',
+    picture: const Placeholder(),
+    number: 1,
+    about: 'Worum es geht',
+    story: 'Was geschah',
+    tasks: [
+      (text: 'Auftrag $name', isDone: isDone),
+      if (hasStars) (text: 'Nebenbei $name', isDone: false),
+    ],
+    hasStars: hasStars,
+    running: running,
+    locked: locked,
+    levels: levels,
+    onStart: (level) => calls.add('start $name $level'),
+    onResume: () => calls.add('resume $name'),
+  );
+
+  Future<void> tap(WidgetTester tester, Finder what) async {
+    await tester.ensureVisible(what);
+    await tester.pumpAndSettle();
+    await tester.tap(what);
+    await tester.pumpAndSettle();
+  }
+
   testWidgets('a mission is begun, resumed or begun again', (tester) async {
     begin();
     final calls = <String>[];
-    MissionEntry mission(String name, {bool isRunning = false}) => MissionEntry(
-      title: name,
-      about: 'Worum es geht',
-      task: 'Auftrag $name',
-      isDone: !isRunning,
-      isRunning: isRunning,
-      onStart: () => calls.add('start $name'),
-      onResume: () => calls.add('resume $name'),
-    );
     await open(
       tester,
       MissionsPage(
         title: 'Übungen',
         intro: 'Los',
         groups: [
-          (
+          MissionGroup(
             title: 'Basis',
-            missions: [mission('A'), mission('B', isRunning: true)],
+            about: 'Zum Anfang',
+            missions: [
+              mission('A', calls, isDone: true),
+              mission('B', calls, running: 'Runde 5'),
+            ],
           ),
         ],
       ),
     );
     expect(find.byIcon(Icons.check_circle), findsOneWidget);
-    for (final (name, button) in [
-      ('A', 'Abbrechen'),
-      ('A', 'Beginnen'),
-      ('B', 'Weiterspielen'),
-      ('B', 'Neu beginnen'),
-    ]) {
-      await tester.tap(find.text(name));
-      await tester.pumpAndSettle();
-      expect(find.text('Auftrag $name'), findsOneWidget);
-      await tester.tap(find.text(button));
-      await tester.pumpAndSettle();
+    expect(find.text('Begonnen: Runde 5'), findsOneWidget);
+    await tap(tester, find.text('A'));
+    expect(find.text('Mission A'), findsOneWidget);
+    expect(find.text('Auftrag A'), findsOneWidget);
+    expect(find.text('Was geschah'), findsOneWidget);
+    expect(find.text('Schwierigkeit'), findsNothing);
+    await tap(tester, find.text('Beginnen'));
+    await tap(tester, find.text('B'));
+    await tap(tester, find.text('Weiterspielen · Runde 5'));
+    // What was begun is not lost by mistake.
+    for (final answer in ['Abbrechen', 'Neu beginnen']) {
+      await tap(tester, find.text('B'));
+      await tap(tester, find.text('Neu beginnen'));
+      await tap(tester, find.text(answer).last);
     }
-    expect(calls, ['start A', 'resume B', 'start B']);
+    expect(calls, ['start A 0', 'resume B', 'start B 0']);
+  });
+
+  testWidgets('missions can have stars, levels and a lock', (tester) async {
+    begin();
+    final calls = <String>[];
+    await open(
+      tester,
+      MissionsPage(
+        title: 'Feldzug',
+        header: const [Text('Karte')],
+        footer: 'Hinweis',
+        groups: [
+          MissionGroup(
+            missions: [
+              mission(
+                'A',
+                calls,
+                isDone: true,
+                hasStars: true,
+                levels: const [
+                  (name: 'Leicht', limit: null),
+                  (name: 'Schwer', limit: 'In 9 Runden'),
+                ],
+              ),
+              mission('B', calls, locked: 'Erst A gewinnen'),
+            ],
+          ),
+        ],
+      ),
+    );
+    expect(find.text('Karte'), findsOneWidget);
+    expect(find.text('Hinweis'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp('1 von 2 Sternen')), findsOneWidget);
+    await tap(tester, find.text('B'));
+    expect(find.byType(MissionSheet), findsNothing);
+    await tap(tester, find.text('A'));
+    expect(find.text('In 9 Runden'), findsNothing);
+    await tap(tester, find.text('Schwer'));
+    expect(find.text('In 9 Runden'), findsOneWidget);
+    await tap(tester, find.text('Beginnen'));
+    expect(calls, ['start A 1']);
   });
 
   testWidgets('a long hint fits into its place', (tester) async {

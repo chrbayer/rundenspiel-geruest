@@ -188,13 +188,27 @@ class FrameLocalizationsDe extends FrameLocalizations {
   String get missionDone => 'Geschafft';
 
   @override
-  String get missionRunning => 'Begonnen';
+  String missionRunning(String state) {
+    return 'Begonnen: $state';
+  }
+
+  @override
+  String missionStars(int n, int all) {
+    return '$n von $all Sternen';
+  }
+
+  @override
+  String get missionLevel => 'Schwierigkeit';
 
   @override
   String get begin => 'Beginnen';
 
   @override
   String get beginAgain => 'Neu beginnen';
+
+  @override
+  String get beginAgainQuestion =>
+      'Was du hier schon gespielt hast, geht dabei verloren.';
 
   @override
   String get gotIt => 'Verstanden';

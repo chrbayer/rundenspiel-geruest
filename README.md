@@ -38,7 +38,8 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | `ManualPage`, `ManualChapter` | Kapitel, Symbole, Bilder | Aufbau, Aufschlagen an einer Stelle (`startsHere`) |
 | `Records` | Schlüsselanfang, Prüfung eines Eintrags | Ablage von Ergebnissen, jedes nur einmal, samt Sicherung |
 | `CareerPage`, `AwardStrip`, `NewAwards` | Erfolge mit Titel, Hinweis, Stand und Ziel; Siege, Niederlagen und Zahlen aus allen Partien | Anzeige, Erfolge und Bilanz als zwei Reiter |
-| `MissionsPage`, `HintCard` | Missionen mit Auftrag, was beim Start geschieht, Text des Hinweises | Liste, Rückfrage, Hinweiskarte |
+| `MissionsPage`, `MissionCard`, `MissionSheet`, `PictureCard` | zu jeder Mission (`MissionEntry`) Bild, Geschichte, Aufgaben, Stufen und Stand, ob sie offen ist, was beim Start geschieht | Liste mit Bildern, Blatt vor dem Start, Rückfrage vor dem Neubeginn; als Haken oder mit Sternen (`hasStars`). `MissionTasks` und `MissionStars` auch einzeln |
+| `HintCard` | Text des Hinweises | Hinweiskarte |
 | `SystemBar` | nur bei Seiten, die unten eine andere Farbe haben als ihr Aussehen: diese Farbe | Tastenleiste von Android passend zur Seite; `Frame` macht das für alle |
 | `shareText`, `canShare`, `ShareButton`, `CopyButton`, `shareTicket` | Text oder Link | Teilen-Menü (nur Android), Zwischenablage, Fenster mit QR-Code |
 | `scanText`, `ScanButton`, `canScan` (`turn_frame_scanner`) | Aufforderung, was mit dem Text geschieht | Kamerarecht, Lesen auf dem Gerät ohne Google-Dienste, Meldung ohne Kamera |
