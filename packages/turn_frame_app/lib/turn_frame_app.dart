@@ -22,5 +22,6 @@ export 'src/share.dart';
 export 'src/sound/effects.dart';
 export 'src/sound/music.dart';
 export 'src/start_page.dart';
+export 'src/theme.dart';
 export 'src/storage.dart';
 export 'src/tickets.dart';

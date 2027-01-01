@@ -21,7 +21,9 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 
 | Baustein | vom Spiel | vom Gerüst |
 |---|---|---|
-| `StartPage`, `TitleBanner`, `PlayButtons`, `SavedGames`, `PageLinks` | Bild, Schrift, Namen der Partien, Ziele der Knöpfe | Aufbau, Reihenfolge, Rückfragen |
+| `StartPage`, `TitleBanner`, `PlayButtons`, `SavedGames`, `PageLinks` | Bild, Schrift, Namen der Partien, Ziele der Knöpfe | Aufbau, feste Reihenfolge (Spielen, Erfolge, gespeicherte Spiele, Verweise), Rückfragen |
+| `MenuButton` | Symbol, Text, für neue Spieler eine Einladung (`invitation`) | Hervorheben für neue Spieler |
+| `frameTheme` | Farben (`ColorScheme`), eigene Schrift über `copyWith` | Form von Knöpfen und Karten |
 | `OnlineGames`, `OnlineWays` | Abfrage am Server, Beschreibung einer Partie, Seiten | Abfragen im Takt, wartende Partien zuerst, Rückweg zur Startseite |
 | `TurnAlerts`, `AlertSwitch` | Version der Nachrichten, Schema der Links (auch als `intent-filter` im Manifest, sonst verwirft Flutter sie in Release-Fassungen vor Android 14), `seen` beim Ansehen einer Runde; eigene Texte und Symbol als Android-Ressourcen `turn_frame_*` | Benachrichtigungen auf Android, ganz in Kotlin: etwa alle 15 Minuten, mit einer UnifiedPush-App sofort; Schalter über der Online-Liste, mit `AlertSwitch.section` auch in den Einstellungen (`alerts` an `Frame` geben) |
 | `Waker`, `WakeStore` (Server) | wen etwas angeht, Ablage der Adressen, die Anfragen `notify` und `news` (`GameNews`) | leeres Wecksignal, Wiederholung, Schutz des eigenen Netzes |

@@ -2,14 +2,31 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/frame_localizations.dart';
+import 'awards.dart';
 import 'dialogs.dart';
 
 /// The first page of a game: a picture with the name, and everything else
-/// below it in one column.
+/// below it in one column. The order is the same in all games.
 class StartPage extends StatelessWidget {
-  const StartPage({super.key, required this.banner, required this.children});
+  const StartPage({
+    super.key,
+    required this.banner,
+    required this.play,
+    this.awards,
+    required this.saved,
+    required this.links,
+  });
+
+  /// Mostly a [TitleBanner].
   final Widget banner;
-  final List<Widget> children;
+
+  /// All ways into a game.
+  final Widget play;
+
+  /// Mostly an [AwardStrip].
+  final Widget? awards;
+  final SavedGames saved;
+  final PageLinks links;
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -27,7 +44,17 @@ class StartPage extends StatelessWidget {
                 padding: const EdgeInsets.all(24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: children,
+                  children: [
+                    play,
+                    if (awards case final awards?) ...[
+                      const SizedBox(height: 16),
+                      awards,
+                    ],
+                    const SizedBox(height: 24),
+                    saved,
+                    const SizedBox(height: 16),
+                    links,
+                  ],
                 ),
               ),
             ),
@@ -183,20 +210,47 @@ class MenuButton extends StatelessWidget {
     super.key,
     required this.icon,
     required this.label,
+    this.invitation,
     required this.onPressed,
   });
 
   final IconData icon;
   final String label;
+
+  /// For those who have never played: stands below the button, which catches
+  /// the eye then.
+  final String? invitation;
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-    onPressed: onPressed,
-    icon: Icon(icon),
-    label: Text(label),
-    style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
-  );
+  Widget build(BuildContext context) {
+    final invitation = this.invitation;
+    if (invitation == null) {
+      return OutlinedButton.icon(
+        onPressed: onPressed,
+        icon: Icon(icon),
+        label: Text(label),
+        style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(48)),
+      );
+    }
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FilledButton.tonalIcon(
+          onPressed: onPressed,
+          icon: Icon(icon),
+          label: Text(label),
+          style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          invitation,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
+    );
+  }
 }
 
 /// A game in the list of [SavedGames].

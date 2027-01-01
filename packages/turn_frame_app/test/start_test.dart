@@ -510,17 +510,34 @@ void main() {
             picture: ColoredBox(color: Colors.black),
             leading: Icon(Icons.menu_book),
           ),
-          children: [
-            PlayButtons(
-              onNew: () {},
-              last: 'Runde 5 · ein ziemlich langer Name für ein Spiel',
-              onResume: () {},
-            ),
-          ],
+          play: Column(
+            children: [
+              PlayButtons(
+                onNew: () {},
+                last: 'Runde 5 · ein ziemlich langer Name für ein Spiel',
+                onResume: () {},
+              ),
+              MenuButton(
+                icon: Icons.school,
+                label: 'Übungen',
+                invitation: 'Neu hier? Dann fang mit diesen Übungen an.',
+                onPressed: () {},
+              ),
+            ],
+          ),
+          awards: AwardStrip(const [], onTap: () {}),
+          saved: const SavedGames([]),
+          links: PageLinks([(Icons.settings, 'Einstellungen', () {})]),
         ),
       );
       expect(find.text('EIN SEHR LANGER NAME'), findsOneWidget);
       expect(find.text('Weiterspielen'), findsOneWidget);
+      // The same order in all games.
+      final tops = [
+        for (final part in [PlayButtons, MenuButton, AwardStrip, SavedGames])
+          tester.getTopLeft(find.byType(part, skipOffstage: false).first).dy,
+      ];
+      expect(tops, [...tops]..sort());
     });
   });
 
