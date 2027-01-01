@@ -93,6 +93,22 @@ void main() {
       expect((second[sound], second[signs]), (false, true));
     });
 
+    test('the look is kept, and nonsense is ignored', () async {
+      begin();
+      const look = LookChoice('a.look');
+      Settings open() => Settings(storage, const [], choices: const [look]);
+      final first = open();
+      expect(look.modeIn(first), ThemeMode.system);
+      first.choose(look, LookChoice.light);
+      final second = open();
+      await second.ready;
+      expect(look.modeIn(second), ThemeMode.light);
+      storage.values['a.look'] = 'pink';
+      final third = open();
+      await third.ready;
+      expect(look.modeIn(third), ThemeMode.system);
+    });
+
     test('what is switched early is not taken back', () async {
       begin();
       final slow = SlowStorage()..values['a.sound'] = 'on';

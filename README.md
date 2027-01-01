@@ -26,7 +26,8 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | `TurnAlerts`, `AlertSwitch` | Version der Nachrichten, Schema der Links (auch als `intent-filter` im Manifest, sonst verwirft Flutter sie in Release-Fassungen vor Android 14), `seen` beim Ansehen einer Runde; eigene Texte und Symbol als Android-Ressourcen `turn_frame_*` | Benachrichtigungen auf Android, ganz in Kotlin: etwa alle 15 Minuten, mit einer UnifiedPush-App sofort; Schalter über der Online-Liste |
 | `Waker`, `WakeStore` (Server) | wen etwas angeht, Ablage der Adressen, die Anfragen `notify` und `news` (`GameNews`) | leeres Wecksignal, Wiederholung, Schutz des eigenen Netzes |
 | `TicketStore` | Speicher, üblicher Server | Tickets, letzter Name und Server |
-| `Settings`, `SettingsSheet` | `Toggle`s und `Level`s mit Schlüssel, Abschnitte | Speichern, Schalter, Schieberegler |
+| `Settings`, `SettingsSheet` | `Toggle`s, `Level`s und `OneOf`s mit Schlüssel, Abschnitte | Speichern, Schalter, Schieberegler |
+| `LookChoice`, `LookSetting` | Schlüssel, Vorgabe, helle und dunkle Farben (`theme`, `darkTheme`) | Auswahl System, Hell, Dunkel; `modeIn` für `themeMode` |
 | `SoundEffects`, `SoundButton` | `assets/sounds/<Name>.wav`, wann was zu hören ist | Abspielen, Lautstärke, Stummschalten |
 | `Music` | `Track`s (`assets/music/ogg` und `mp3`), was die Karte gerade zeigt | Überblenden, Pause im Hintergrund, Rücksicht auf andere Apps, lückenlose Schleifen auf Android |
 | `ResultPage`, `StatsPage`, `CurveChart` | Bild, Texte, Zahlen, was die Knöpfe tun | Aufbau, Kurven, Auswahl des Spielers |

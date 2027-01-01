@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../l10n/frame_localizations.dart';
@@ -69,45 +70,57 @@ class TitleBanner extends StatelessWidget {
       170.0,
       360.0,
     );
-    return SizedBox(
-      height: height + top,
-      child: Stack(
-        children: [
-          Positioned.fill(child: picture),
-          Padding(
-            padding: EdgeInsets.only(top: top),
-            child: Stack(
-              children: [
-                Align(
-                  alignment: const Alignment(0, -0.85),
-                  // Beside the buttons, also on small phones.
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: leading == null && action == null ? 20 : 52,
-                    ),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(title.toUpperCase(), style: style),
+    // The status bar lies on the picture beside the title, whatever the rest
+    // looks like.
+    final light =
+        ThemeData.estimateBrightnessForColor(style?.color ?? color) ==
+        Brightness.light;
+    return AnnotatedRegion(
+      value: SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: light ? Brightness.light : Brightness.dark,
+        statusBarBrightness: light ? Brightness.dark : Brightness.light,
+      ),
+      child: SizedBox(
+        height: height + top,
+        child: Stack(
+          children: [
+            Positioned.fill(child: picture),
+            Padding(
+              padding: EdgeInsets.only(top: top),
+              child: Stack(
+                children: [
+                  Align(
+                    alignment: const Alignment(0, -0.85),
+                    // Beside the buttons, also on small phones.
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: leading == null && action == null ? 20 : 52,
+                      ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(title.toUpperCase(), style: style),
+                      ),
                     ),
                   ),
-                ),
-                if (leading != null)
-                  Positioned(top: 4, left: 4, child: leading!),
-                if (action != null)
-                  Positioned(top: 4, right: 4, child: action!),
-                Positioned(
-                  right: 12,
-                  bottom: 6,
-                  child: Text(
-                    version,
-                    style: Theme.of(context).textTheme.labelSmall
-                        ?.copyWith(color: color.withValues(alpha: 0.75)),
+                  if (leading != null)
+                    Positioned(top: 4, left: 4, child: leading!),
+                  if (action != null)
+                    Positioned(top: 4, right: 4, child: action!),
+                  Positioned(
+                    right: 12,
+                    bottom: 6,
+                    child: Text(
+                      version,
+                      style: Theme.of(context).textTheme.labelSmall
+                          ?.copyWith(color: color.withValues(alpha: 0.75)),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

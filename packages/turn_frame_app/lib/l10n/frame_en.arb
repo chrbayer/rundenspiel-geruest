@@ -93,5 +93,9 @@
   "alertsBlocked": "Blocked for this app in the Android settings.",
   "alertsPolling": "Checks about every 15 minutes, less often while the device is idle. An app like ntfy makes it immediate.",
   "alertsPush": "Immediately through {app}.",
-  "@alertsPush": {"placeholders":{"app":{"type":"String"}}}
+  "@alertsPush": {"placeholders":{"app":{"type":"String"}}},
+  "look": "Appearance",
+  "lookSystem": "System",
+  "lookLight": "Light",
+  "lookDark": "Dark"
 }

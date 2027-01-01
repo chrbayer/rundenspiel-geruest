@@ -466,6 +466,30 @@ abstract class FrameLocalizations {
   /// In en, this message translates to:
   /// **'Immediately through {app}.'**
   String alertsPush(String app);
+
+  /// No description provided for @look.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get look;
+
+  /// No description provided for @lookSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get lookSystem;
+
+  /// No description provided for @lookLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get lookLight;
+
+  /// No description provided for @lookDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get lookDark;
 }
 
 class _FrameLocalizationsDelegate

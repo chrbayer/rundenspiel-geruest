@@ -224,4 +224,16 @@ class FrameLocalizationsDe extends FrameLocalizations {
   String alertsPush(String app) {
     return 'Sofort über $app.';
   }
+
+  @override
+  String get look => 'Aussehen';
+
+  @override
+  String get lookSystem => 'System';
+
+  @override
+  String get lookLight => 'Hell';
+
+  @override
+  String get lookDark => 'Dunkel';
 }

@@ -24,14 +24,40 @@ class Level {
   static const min = 0.1;
 }
 
+/// One of several [options]. They are kept as text. Neither they nor the
+/// [key], which is also the one in the storage, must ever change.
+class OneOf {
+  const OneOf(this.key, this.options, {required this.initially});
+  final String key, initially;
+  final List<String> options;
+}
+
+/// Whether the app is light or dark.
+class LookChoice extends OneOf {
+  const LookChoice(String key, {super.initially = system})
+    : super(key, const [system, light, dark]);
+
+  /// As the device.
+  static const system = 'system';
+  static const light = 'light', dark = 'dark';
+
+  /// For the `themeMode` of the app.
+  ThemeMode modeIn(Settings settings) => switch (settings.choice(this)) {
+    light => ThemeMode.light,
+    dark => ThemeMode.dark,
+    _ => ThemeMode.system,
+  };
+}
+
 /// What the player likes, on this device.
 class Settings extends ChangeNotifier {
   Settings(
     this._storage,
     List<Toggle> toggles, {
     List<Level> levels = const [],
+    List<OneOf> choices = const [],
   }) {
-    ready = _load(toggles, levels);
+    ready = _load(toggles, levels, choices);
   }
 
   /// When everything has been read.
@@ -40,6 +66,7 @@ class Settings extends ChangeNotifier {
   final TextStorage _storage;
   final Map<String, bool> _values = {};
   final Map<String, double> _levels = {};
+  final Map<String, String> _choices = {};
 
   bool operator [](Toggle t) => _values[t.key] ?? t.initially;
 
@@ -52,7 +79,19 @@ class Settings extends ChangeNotifier {
     unawaited(_storage.write(v.key, '$value').catchError((_) {}));
   }
 
-  Future<void> _load(List<Toggle> toggles, List<Level> levels) async {
+  String choice(OneOf c) => _choices[c.key] ?? c.initially;
+
+  void choose(OneOf c, String option) {
+    _choices[c.key] = option;
+    notifyListeners();
+    unawaited(_storage.write(c.key, option).catchError((_) {}));
+  }
+
+  Future<void> _load(
+    List<Toggle> toggles,
+    List<Level> levels,
+    List<OneOf> choices,
+  ) async {
     try {
       for (final t in toggles) {
         final text = await _storage.read(t.key);
@@ -63,6 +102,10 @@ class Settings extends ChangeNotifier {
         final value = double.tryParse(await _storage.read(v.key) ?? '');
         if (value == null || !value.isFinite) continue;
         _levels.putIfAbsent(v.key, () => value.clamp(Level.min, 1));
+      }
+      for (final c in choices) {
+        final text = await _storage.read(c.key);
+        if (c.options.contains(text)) _choices.putIfAbsent(c.key, () => text!);
       }
       notifyListeners();
     } on Object catch (e) {
@@ -165,6 +208,34 @@ class SettingSwitch extends StatelessWidget {
     value: settings[toggle],
     onChanged: (_) => settings.toggle(toggle),
   );
+}
+
+/// Light, dark or as the device.
+class LookSetting extends StatelessWidget {
+  const LookSetting(this.settings, this.look, {super.key});
+  final Settings settings;
+  final LookChoice look;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = FrameLocalizations.of(context);
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: SegmentedButton(
+        showSelectedIcon: false,
+        segments: [
+          for (final (option, icon, name) in [
+            (LookChoice.system, Icons.brightness_auto_outlined, l.lookSystem),
+            (LookChoice.light, Icons.light_mode_outlined, l.lookLight),
+            (LookChoice.dark, Icons.dark_mode_outlined, l.lookDark),
+          ])
+            ButtonSegment(value: option, icon: Icon(icon), label: Text(name)),
+        ],
+        selected: {settings.choice(look)},
+        onSelectionChanged: (s) => settings.choose(look, s.single),
+      ),
+    );
+  }
 }
 
 /// How loud something is.

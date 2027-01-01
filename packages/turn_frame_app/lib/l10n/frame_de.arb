@@ -61,5 +61,9 @@
   "alertsWhat": "Wenn du dran bist, jemand deinem Spiel beitritt oder es beginnt.",
   "alertsBlocked": "In den Android-Einstellungen für diese App gesperrt.",
   "alertsPolling": "Prüft etwa alle 15 Minuten, bei ruhendem Gerät seltener. Sofort geht es mit einer App wie ntfy.",
-  "alertsPush": "Sofort über {app}."
+  "alertsPush": "Sofort über {app}.",
+  "look": "Aussehen",
+  "lookSystem": "System",
+  "lookLight": "Hell",
+  "lookDark": "Dunkel"
 }
