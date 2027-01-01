@@ -99,5 +99,13 @@
   "look": "Appearance",
   "lookSystem": "System",
   "lookLight": "Light",
-  "lookDark": "Dark"
+  "lookDark": "Dark",
+  "finished": "Finished",
+  "career": "Career",
+  "careerTitle": "Your achievements",
+  "careerEmpty": "No game has ended yet. As soon as one does, it shows up here.",
+  "careerTotal": "{won, plural, =1{1 victory} other{{won} victories}}, {lost, plural, =1{1 defeat} other{{lost} defeats}}",
+  "@careerTotal": {"placeholders": {"won": {"type": "int"}, "lost": {"type": "int"}}},
+  "careerScore": "{won} won, {lost} lost",
+  "@careerScore": {"placeholders": {"won": {"type": "int"}, "lost": {"type": "int"}}}
 }

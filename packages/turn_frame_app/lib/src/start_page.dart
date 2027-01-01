@@ -155,13 +155,12 @@ class TitleBanner extends StatelessWidget {
 
 /// A new game, and before that the last one if it can go on.
 class PlayButtons extends StatelessWidget {
-  const PlayButtons({super.key, required this.onNew, this.last, this.onResume});
+  const PlayButtons({super.key, required this.onNew, this.last});
 
   final VoidCallback onNew;
 
-  /// What the last game is called; null if there is none.
-  final String? last;
-  final VoidCallback? onResume;
+  /// The one played last that can go on; null if there is none.
+  final SavedGame? last;
 
   @override
   Widget build(BuildContext context) {
@@ -180,13 +179,13 @@ class PlayButtons extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         FilledButton.icon(
-          onPressed: onResume,
+          onPressed: last.onOpen,
           icon: const Icon(Icons.play_arrow),
           label: Column(
             children: [
               Text(l.resumeGame),
               Text(
-                last,
+                '${last.title} · ${last.progress}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: theme.textTheme.bodySmall?.copyWith(
@@ -257,13 +256,24 @@ class MenuButton extends StatelessWidget {
 class SavedGame {
   const SavedGame({
     required this.title,
-    this.subtitle,
+    this.details = const [],
+    required this.progress,
+    this.isOver = false,
+    required this.savedAt,
     required this.onOpen,
     required this.onDelete,
   });
 
+  /// Who plays, or the name of a mission.
   final String title;
-  final String? subtitle;
+
+  /// What kind of game it is, such as its rules.
+  final List<String> details;
+
+  /// How far it is, such as "Round 5". Not shown if it [isOver].
+  final String progress;
+  final bool isOver;
+  final DateTime savedAt;
   final VoidCallback onOpen;
 
   /// The player has confirmed it.
@@ -300,7 +310,14 @@ class SavedGames extends StatelessWidget {
           Card(
             child: ListTile(
               title: Text(game.title),
-              subtitle: game.subtitle == null ? null : Text(game.subtitle!),
+              subtitle: Text(
+                [
+                  ...game.details,
+                  game.isOver ? l.finished : game.progress,
+                  MaterialLocalizations.of(context)
+                      .formatShortDate(game.savedAt),
+                ].join(' · '),
+              ),
               onTap: game.onOpen,
               trailing: IconButton(
                 icon: const Icon(Icons.delete_outline),

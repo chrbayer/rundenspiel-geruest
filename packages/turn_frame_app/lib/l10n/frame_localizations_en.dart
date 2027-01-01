@@ -241,4 +241,39 @@ class FrameLocalizationsEn extends FrameLocalizations {
 
   @override
   String get lookDark => 'Dark';
+
+  @override
+  String get finished => 'Finished';
+
+  @override
+  String get career => 'Career';
+
+  @override
+  String get careerTitle => 'Your achievements';
+
+  @override
+  String get careerEmpty =>
+      'No game has ended yet. As soon as one does, it shows up here.';
+
+  @override
+  String careerTotal(int won, int lost) {
+    String _temp0 = intl.Intl.pluralLogic(
+      won,
+      locale: localeName,
+      other: '$won victories',
+      one: '1 victory',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      lost,
+      locale: localeName,
+      other: '$lost defeats',
+      one: '1 defeat',
+    );
+    return '$_temp0, $_temp1';
+  }
+
+  @override
+  String careerScore(int won, int lost) {
+    return '$won won, $lost lost';
+  }
 }

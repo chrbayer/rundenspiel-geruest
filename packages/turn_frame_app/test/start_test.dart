@@ -195,9 +195,35 @@ void main() {
     expect(find.text('1 von 2 erreicht'), findsOneWidget);
     await tester.tap(find.byType(AwardStrip));
     expect(taps, 1);
-    await open(tester, AwardsPage(groups: groups, note: 'Nur beendete'));
+    Widget career(CareerNumbers numbers, {bool showNumbers = false}) =>
+        CareerPage(
+          key: UniqueKey(),
+          awards: groups,
+          numbers: numbers,
+          note: 'Nur beendete',
+          showNumbers: showNumbers,
+        );
+    await open(tester, career(const CareerNumbers(won: 0, lost: 0)));
     expect(find.text('3/10'), findsOneWidget);
     expect(find.text('Nur beendete'), findsOneWidget);
+    await tester.tap(find.text('Bilanz'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Noch ist kein Spiel beendet'), findsOneWidget);
+    await open(
+      tester,
+      career(
+        const CareerNumbers(
+          won: 1,
+          lost: 3,
+          groups: [
+            (title: 'Regeln', lines: [('Basis', '1 gewonnen, 3 verloren')]),
+          ],
+        ),
+        showNumbers: true,
+      ),
+    );
+    expect(find.text('1 Sieg, 3 Niederlagen'), findsOneWidget);
+    expect(find.text('1 gewonnen, 3 verloren'), findsOneWidget);
     await open(tester, NewAwards(groups.single.awards));
     expect(find.text('Neue Erfolge'), findsOneWidget);
   });
@@ -482,7 +508,14 @@ void main() {
       await open(
         tester,
         SavedGames([
-          SavedGame(title: 'Eins', onOpen: () {}, onDelete: () => deleted++),
+          SavedGame(
+            title: 'Eins',
+            details: const ['Basis'],
+            progress: 'Runde 3',
+            savedAt: DateTime(2027),
+            onOpen: () {},
+            onDelete: () => deleted++,
+          ),
         ]),
       );
       for (final answer in ['Abbrechen', 'Löschen']) {
@@ -514,8 +547,13 @@ void main() {
             children: [
               PlayButtons(
                 onNew: () {},
-                last: 'Runde 5 · ein ziemlich langer Name für ein Spiel',
-                onResume: () {},
+                last: SavedGame(
+                  title: 'Anna, Computer mit einem ziemlich langen Namen',
+                  progress: 'Runde 5',
+                  savedAt: DateTime(2027),
+                  onOpen: () {},
+                  onDelete: () {},
+                ),
               ),
               MenuButton(
                 icon: Icons.school,

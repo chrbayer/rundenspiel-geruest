@@ -67,5 +67,11 @@
   "look": "Aussehen",
   "lookSystem": "System",
   "lookLight": "Hell",
-  "lookDark": "Dunkel"
+  "lookDark": "Dunkel",
+  "finished": "Beendet",
+  "career": "Bilanz",
+  "careerTitle": "Deine Erfolge",
+  "careerEmpty": "Noch ist kein Spiel beendet. Sobald eines zu Ende ist, steht es hier.",
+  "careerTotal": "{won, plural, =1{1 Sieg} other{{won} Siege}}, {lost, plural, =1{1 Niederlage} other{{lost} Niederlagen}}",
+  "careerScore": "{won} gewonnen, {lost} verloren"
 }

@@ -287,6 +287,48 @@ class _CurvePainter extends CustomPainter {
 /// What one player has done, below a title each.
 typedef StatsGroup = ({String title, List<(String label, String value)> lines});
 
+/// Numbers below each other, in groups.
+class StatsLines extends StatelessWidget {
+  const StatsLines(this.groups, {super.key});
+  final List<StatsGroup> groups;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      for (final group in groups) ...[
+        Padding(
+          padding: const EdgeInsets.only(top: 20, bottom: 4),
+          child: Semantics(
+            header: true,
+            child: Text(
+              group.title,
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+          ),
+        ),
+        for (final (label, value) in group.lines)
+          MergeSemantics(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: Wrap(
+                alignment: WrapAlignment.spaceBetween,
+                spacing: 12,
+                children: [
+                  Text(label),
+                  Text(
+                    value,
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    ],
+  );
+}
+
 /// Everything that was counted in a game, for one player at a time.
 class StatsPage extends StatefulWidget {
   const StatsPage({
@@ -359,33 +401,7 @@ class _StatsPageState extends State<StatsPage> {
                         onSelected: (_) => setState(() => _player = i),
                       ),
                   ]),
-                for (final group in widget.players[_player].groups) ...[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 20, bottom: 4),
-                    child: Semantics(
-                      header: true,
-                      child: Text(group.title, style: text.titleMedium),
-                    ),
-                  ),
-                  for (final (label, value) in group.lines)
-                    MergeSemantics(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 5),
-                        child: Row(
-                          spacing: 12,
-                          children: [
-                            Expanded(child: Text(label)),
-                            Text(
-                              value,
-                              style: const TextStyle(
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
+                StatsLines(widget.players[_player].groups),
                 if (widget.note case final note?)
                   Padding(
                     padding: const EdgeInsets.only(top: 20),

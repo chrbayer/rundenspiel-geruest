@@ -21,9 +21,9 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 
 | Baustein | vom Spiel | vom Gerüst |
 |---|---|---|
-| `StartPage`, `TitleBanner`, `PlayButtons`, `SavedGames`, `PageLinks` | Bild, Schrift, Namen der Partien, Ziele der Knöpfe | Aufbau, feste Reihenfolge (Spielen, Erfolge, gespeicherte Spiele, Verweise), Rückfragen |
+| `StartPage`, `TitleBanner`, `PlayButtons`, `SavedGames`, `PageLinks` | Bild, Schrift, zu jeder Partie Spieler, Art, Stand und Datum (`SavedGame`), Ziele der Knöpfe | Aufbau, feste Reihenfolge (Spielen, Erfolge, gespeicherte Spiele, Verweise), Rückfragen |
 | `MenuButton` | Symbol, Text, für neue Spieler eine Einladung (`invitation`) | Hervorheben für neue Spieler |
-| `frameTheme` | Farben (`ColorScheme`), eigene Schrift über `copyWith` | Form von Knöpfen und Karten |
+| `frameTheme` | Farben (`ColorScheme`), eigene Schrift über `copyWith` | Form von Knöpfen und Karten, in allen Spielen gleich, solange ein Spiel keine eigene nennt (`corners`, `buttons`) |
 | `OnlineGames`, `OnlineWays` | Abfrage am Server, Beschreibung einer Partie, Seiten | Abfragen im Takt, wartende Partien zuerst, Rückweg zur Startseite |
 | `TurnAlerts`, `AlertSwitch` | Version der Nachrichten, Schema der Links (auch als `intent-filter` im Manifest, sonst verwirft Flutter sie in Release-Fassungen vor Android 14), `seen` beim Ansehen einer Runde; eigene Texte und Symbol als Android-Ressourcen `turn_frame_*` | Benachrichtigungen auf Android, ganz in Kotlin: etwa alle 15 Minuten, mit einer UnifiedPush-App sofort; Schalter über der Online-Liste, mit `AlertSwitch.section` auch in den Einstellungen (`alerts` an `Frame` geben) |
 | `Waker`, `WakeStore` (Server) | wen etwas angeht, Ablage der Adressen, die Anfragen `notify` und `news` (`GameNews`) | leeres Wecksignal, Wiederholung, Schutz des eigenen Netzes |
@@ -35,7 +35,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | `ResultPage`, `StatsPage`, `CurveChart` | Bild, Texte, Zahlen, was die Knöpfe tun | Aufbau, Kurven, Auswahl des Spielers |
 | `ManualPage`, `ManualChapter` | Kapitel, Symbole, Bilder | Aufbau, Aufschlagen an einer Stelle (`startsHere`) |
 | `Records` | Schlüsselanfang, Prüfung eines Eintrags | Ablage von Ergebnissen, jedes nur einmal, samt Sicherung |
-| `AwardsPage`, `AwardStrip`, `NewAwards` | Erfolge mit Titel, Hinweis, Stand und Ziel | Anzeige |
+| `CareerPage`, `AwardStrip`, `NewAwards` | Erfolge mit Titel, Hinweis, Stand und Ziel; Siege, Niederlagen und Zahlen aus allen Partien | Anzeige, Erfolge und Bilanz als zwei Reiter |
 | `MissionsPage`, `HintCard` | Missionen mit Auftrag, was beim Start geschieht, Text des Hinweises | Liste, Rückfrage, Hinweiskarte |
 | `Backup` | Kennung der Datei, Teile (`BackupPart`) | Datei, Warnung, Meldungen |
 

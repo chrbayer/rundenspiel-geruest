@@ -502,6 +502,42 @@ abstract class FrameLocalizations {
   /// In en, this message translates to:
   /// **'Dark'**
   String get lookDark;
+
+  /// No description provided for @finished.
+  ///
+  /// In en, this message translates to:
+  /// **'Finished'**
+  String get finished;
+
+  /// No description provided for @career.
+  ///
+  /// In en, this message translates to:
+  /// **'Career'**
+  String get career;
+
+  /// No description provided for @careerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your achievements'**
+  String get careerTitle;
+
+  /// No description provided for @careerEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No game has ended yet. As soon as one does, it shows up here.'**
+  String get careerEmpty;
+
+  /// No description provided for @careerTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'{won, plural, =1{1 victory} other{{won} victories}}, {lost, plural, =1{1 defeat} other{{lost} defeats}}'**
+  String careerTotal(int won, int lost);
+
+  /// No description provided for @careerScore.
+  ///
+  /// In en, this message translates to:
+  /// **'{won} won, {lost} lost'**
+  String careerScore(int won, int lost);
 }
 
 class _FrameLocalizationsDelegate
