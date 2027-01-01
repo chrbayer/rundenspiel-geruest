@@ -43,5 +43,15 @@
   "backUpFailed": "Die Sicherung konnte nicht gespeichert werden.",
   "restore": "Sicherung einlesen",
   "restored": "{n, plural, =0{Alles war schon da.} =1{1 Spiel übernommen.} other{{n} Spiele übernommen.}}",
-  "restoreFailed": "Das ist keine lesbare Sicherung."
+  "restoreFailed": "Das ist keine lesbare Sicherung.",
+  "awards": "Erfolge",
+  "awardsCount": "{n} von {all} erreicht",
+  "awardReached": "Erreicht",
+  "awardOpen": "Noch offen",
+  "newAwards": "{n, plural, =1{Neuer Erfolg} other{Neue Erfolge}}",
+  "missionDone": "Geschafft",
+  "missionRunning": "Begonnen",
+  "begin": "Beginnen",
+  "beginAgain": "Neu beginnen",
+  "gotIt": "Verstanden"
 }

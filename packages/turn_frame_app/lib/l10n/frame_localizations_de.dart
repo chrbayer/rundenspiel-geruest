@@ -155,4 +155,44 @@ class FrameLocalizationsDe extends FrameLocalizations {
 
   @override
   String get restoreFailed => 'Das ist keine lesbare Sicherung.';
+
+  @override
+  String get awards => 'Erfolge';
+
+  @override
+  String awardsCount(int n, int all) {
+    return '$n von $all erreicht';
+  }
+
+  @override
+  String get awardReached => 'Erreicht';
+
+  @override
+  String get awardOpen => 'Noch offen';
+
+  @override
+  String newAwards(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: 'Neue Erfolge',
+      one: 'Neuer Erfolg',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get missionDone => 'Geschafft';
+
+  @override
+  String get missionRunning => 'Begonnen';
+
+  @override
+  String get begin => 'Beginnen';
+
+  @override
+  String get beginAgain => 'Neu beginnen';
+
+  @override
+  String get gotIt => 'Verstanden';
 }

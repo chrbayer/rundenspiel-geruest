@@ -358,6 +358,66 @@ abstract class FrameLocalizations {
   /// In en, this message translates to:
   /// **'This is not a readable backup.'**
   String get restoreFailed;
+
+  /// No description provided for @awards.
+  ///
+  /// In en, this message translates to:
+  /// **'Awards'**
+  String get awards;
+
+  /// No description provided for @awardsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} of {all} reached'**
+  String awardsCount(int n, int all);
+
+  /// No description provided for @awardReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Reached'**
+  String get awardReached;
+
+  /// No description provided for @awardOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Still open'**
+  String get awardOpen;
+
+  /// No description provided for @newAwards.
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, =1{New award} other{New awards}}'**
+  String newAwards(int n);
+
+  /// No description provided for @missionDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get missionDone;
+
+  /// No description provided for @missionRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Begun'**
+  String get missionRunning;
+
+  /// No description provided for @begin.
+  ///
+  /// In en, this message translates to:
+  /// **'Begin'**
+  String get begin;
+
+  /// No description provided for @beginAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Start again'**
+  String get beginAgain;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get gotIt;
 }
 
 class _FrameLocalizationsDelegate

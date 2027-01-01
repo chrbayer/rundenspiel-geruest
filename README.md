@@ -5,7 +5,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | Paket | Inhalt | Lizenz |
 |---|---|---|
 | `packages/turn_frame` | reines Dart: Links, Serveradressen, Rechtliches, Anfragen an den Server | GPL-3.0 |
-| `packages/turn_frame_app` | Flutter: Startseite, Einstellungen, Anleitung, Datensicherung, Online-Liste, Formulare und Rückfragen, mit eigenen Texten (Deutsch, Englisch); für Android ein kleines Plugin zum Speichern von Dateien | GPL-3.0 |
+| `packages/turn_frame_app` | Flutter: Startseite, Einstellungen, Anleitung, Datensicherung, Erfolge, Missionsliste, Online-Liste, Formulare und Rückfragen, mit eigenen Texten (Deutsch, Englisch); für Android ein kleines Plugin zum Speichern von Dateien | GPL-3.0 |
 | `packages/turn_frame_server` | Einstellungen aus der Umgebung, Bremse gegen Raten, Start und Ende | AGPL-3.0 |
 
 ## Regeln
@@ -26,6 +26,9 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | `TicketStore` | Speicher, üblicher Server | Tickets, letzter Name und Server |
 | `Settings`, `SettingsSheet` | `Toggle`s mit Schlüssel, Abschnitte | Speichern, Anzeige |
 | `ManualPage`, `ManualChapter` | Kapitel, Symbole, Bilder | Aufbau, Aufschlagen an einer Stelle (`startsHere`) |
+| `Records` | Schlüsselanfang, Prüfung eines Eintrags | Ablage von Ergebnissen, jedes nur einmal, samt Sicherung |
+| `AwardsPage`, `AwardStrip`, `NewAwards` | Erfolge mit Titel, Hinweis, Stand und Ziel | Anzeige |
+| `MissionsPage`, `HintCard` | Missionen mit Auftrag, was beim Start geschieht, Text des Hinweises | Liste, Rückfrage, Hinweiskarte |
 | `Backup` | Kennung der Datei, Teile (`BackupPart`) | Datei, Warnung, Meldungen |
 
 Für Tests gibt es `package:turn_frame_app/testing.dart` (`MemoryStorage`).

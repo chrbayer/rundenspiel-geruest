@@ -57,5 +57,32 @@
       }
     }
   },
-  "restoreFailed": "This is not a readable backup."
+  "restoreFailed": "This is not a readable backup.",
+  "awards": "Awards",
+  "awardsCount": "{n} of {all} reached",
+  "@awardsCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "awardReached": "Reached",
+  "awardOpen": "Still open",
+  "newAwards": "{n, plural, =1{New award} other{New awards}}",
+  "@newAwards": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "missionDone": "Done",
+  "missionRunning": "Begun",
+  "begin": "Begin",
+  "beginAgain": "Start again",
+  "gotIt": "Got it"
 }

@@ -123,6 +123,124 @@ void main() {
     });
   });
 
+  group('records', () {
+    Records records(MemoryStorage storage) =>
+        Records(storage, 'done.', isValid: (e) => e['n'] is int);
+
+    test('are kept as they were first, and bad ones are left out', () async {
+      begin();
+      final r = records(storage);
+      expect(await r.add('a', {'n': 1}), isTrue);
+      expect(await r.add('a', {'n': 2}), isFalse);
+      storage.values
+        ..['done.b'] = 'broken'
+        ..['done.c'] = '{"n": "x"}'
+        ..['other.d'] = '{"n": 4}';
+      expect(await r.all(), {
+        'a': {'n': 1},
+      });
+    });
+
+    test('come back from a backup without replacing any', () async {
+      begin();
+      await records(storage).add('a', {'n': 1});
+      final part = records(storage).backupPart('done');
+      final data =
+          jsonDecode(jsonEncode(await part.export())) as Map<String, dynamic>;
+      begin();
+      await records(storage).add('b', {'n': 2});
+      final next = records(storage).backupPart('done');
+      await next.import({
+        ...data,
+        'b': {'n': 3},
+        'c': 'broken',
+      });
+      await next.import('broken');
+      expect(await records(storage).all(), {
+        'a': {'n': 1},
+        'b': {'n': 2},
+      });
+    });
+  });
+
+  testWidgets('awards show how far the player has come', (tester) async {
+    begin();
+    var taps = 0;
+    final groups = <AwardGroup>[
+      (
+        title: 'Partien',
+        awards: const [
+          Award(title: 'Eins', hint: 'Eine', progress: 3),
+          Award(title: 'Zehn', hint: 'Zehn davon', progress: 3, goal: 10),
+        ],
+      ),
+    ];
+    await open(tester, AwardStrip(groups, onTap: () => taps++));
+    expect(find.text('1 von 2 erreicht'), findsOneWidget);
+    await tester.tap(find.byType(AwardStrip));
+    expect(taps, 1);
+    await open(tester, AwardsPage(groups: groups, note: 'Nur beendete'));
+    expect(find.text('3/10'), findsOneWidget);
+    expect(find.text('Nur beendete'), findsOneWidget);
+    await open(tester, NewAwards(groups.single.awards));
+    expect(find.text('Neue Erfolge'), findsOneWidget);
+  });
+
+  testWidgets('a mission is begun, resumed or begun again', (tester) async {
+    begin();
+    final calls = <String>[];
+    MissionEntry mission(String name, {bool isRunning = false}) => MissionEntry(
+      title: name,
+      about: 'Worum es geht',
+      task: 'Auftrag $name',
+      isDone: !isRunning,
+      isRunning: isRunning,
+      onStart: () => calls.add('start $name'),
+      onResume: () => calls.add('resume $name'),
+    );
+    await open(
+      tester,
+      MissionsPage(
+        title: 'Übungen',
+        intro: 'Los',
+        groups: [
+          (
+            title: 'Basis',
+            missions: [mission('A'), mission('B', isRunning: true)],
+          ),
+        ],
+      ),
+    );
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    for (final (name, button) in [
+      ('A', 'Abbrechen'),
+      ('A', 'Beginnen'),
+      ('B', 'Weiterspielen'),
+      ('B', 'Neu beginnen'),
+    ]) {
+      await tester.tap(find.text(name));
+      await tester.pumpAndSettle();
+      expect(find.text('Auftrag $name'), findsOneWidget);
+      await tester.tap(find.text(button));
+      await tester.pumpAndSettle();
+    }
+    expect(calls, ['start A', 'resume B', 'start B']);
+  });
+
+  testWidgets('a long hint fits into its place', (tester) async {
+    begin();
+    var read = false;
+    await open(
+      tester,
+      SizedBox(
+        height: 90,
+        child: HintCard('Wort ' * 200, onDone: () => read = true),
+      ),
+    );
+    await tester.tap(find.byTooltip('Verstanden'));
+    expect(read, isTrue);
+  });
+
   group('tickets', () {
     test('are kept, newest first and only once', () async {
       begin();
