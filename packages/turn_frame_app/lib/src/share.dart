@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:turn_frame/turn_frame.dart';
@@ -5,6 +6,15 @@ import 'package:turn_frame/turn_frame.dart';
 import '../l10n/frame_localizations.dart';
 import 'dialogs.dart';
 import 'qr_view.dart';
+
+/// Whether the device has a menu for passing something on to another app.
+bool get canShare => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+
+/// Opens that menu for [text]. Tests replace it.
+Future<void> Function(String text) shareText = _share;
+
+Future<void> _share(String text) =>
+    const MethodChannel('turn_frame/files').invokeMethod<void>('share', text);
 
 class CopyButton extends StatelessWidget {
   const CopyButton(this.link, {super.key});

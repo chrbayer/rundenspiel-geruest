@@ -11,7 +11,7 @@ import io.flutter.plugin.common.MethodChannel
 import io.flutter.plugin.common.PluginRegistry
 import java.io.IOException
 
-/** Saves a file where the player likes, has [Music] played and passes on wishes to [Alerts]. */
+/** Saves a file where the player likes, passes on texts to other apps, has [Music] played and passes on wishes to [Alerts]. */
 class TurnFramePlugin :
     FlutterPlugin,
     ActivityAware,
@@ -59,11 +59,19 @@ class TurnFramePlugin :
     override fun onDetachedFromActivityForConfigChanges() = onDetachedFromActivity()
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
-        if (call.method == "save") {
-            save(call.argument("name")!!, call.argument("data")!!, result)
-        } else {
-            result.notImplemented()
+        when (call.method) {
+            "save" -> save(call.argument("name")!!, call.argument("data")!!, result)
+            "share" -> share(call.arguments as String, result)
+            else -> result.notImplemented()
         }
+    }
+
+    /** Lets the player choose the app that gets [text]. */
+    private fun share(text: String, result: MethodChannel.Result) {
+        val activity = binding?.activity ?: return result.error("files", "No activity", null)
+        val intent = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text)
+        activity.startActivity(Intent.createChooser(intent, null))
+        result.success(null)
     }
 
     /** Answers whether the file was saved; false if the player goes back. */

@@ -38,6 +38,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | `Records` | Schlüsselanfang, Prüfung eines Eintrags | Ablage von Ergebnissen, jedes nur einmal, samt Sicherung |
 | `CareerPage`, `AwardStrip`, `NewAwards` | Erfolge mit Titel, Hinweis, Stand und Ziel; Siege, Niederlagen und Zahlen aus allen Partien | Anzeige, Erfolge und Bilanz als zwei Reiter |
 | `MissionsPage`, `HintCard` | Missionen mit Auftrag, was beim Start geschieht, Text des Hinweises | Liste, Rückfrage, Hinweiskarte |
+| `shareText`, `canShare`, `CopyButton`, `shareTicket` | Text oder Link | Teilen-Menü (nur Android), Zwischenablage, Fenster mit QR-Code |
 | `Backup` | Kennung der Datei, Teile (`BackupPart`) | Datei, Warnung, Meldungen |
 
 Für Tests gibt es `package:turn_frame_app/testing.dart` (`MemoryStorage`).
