@@ -283,11 +283,17 @@ object Alerts {
             @Suppress("DEPRECATION")
             android.app.Notification.Builder(context)
         }
-        // The app understands the link as "open that game".
-        val main = context.packageManager.getLaunchIntentForPackage(context.packageName)?.component
-        val intent = Intent(Intent.ACTION_VIEW, Uri.parse(game.getString("link")))
-            .setComponent(main)
-            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val start = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: return
+        // The app understands the link as "open that game". A game stored before there were links
+        // has none until the app is opened again, and then only the app opens.
+        val link = game.optString("link")
+        val intent = if (link.isEmpty()) {
+            start
+        } else {
+            Intent(Intent.ACTION_VIEW, Uri.parse(link))
+                .setComponent(start.component)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
         notifications(context).notify(
             game.getString("ticket"),
             id,
