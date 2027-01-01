@@ -22,6 +22,7 @@ Was Fogfront und Weltraumschlacht gemeinsam haben. Jedes Spiel bindet einen fest
 | Baustein | vom Spiel | vom Gerüst |
 |---|---|---|
 | `StartPage`, `TitleBanner`, `PlayButtons`, `SavedGames`, `PageLinks` | Bild, Schrift, zu jeder Partie Spieler, Art, Stand und Datum (`SavedGame`), Ziele der Knöpfe | Aufbau, feste Reihenfolge (Spielen, Erfolge, gespeicherte Spiele, Verweise), Rückfragen |
+| `PlayerField` | Vorgabe für den Namen, Zeichen in der Farbe, Auswahl der Art | Zeile für einen Spieler an diesem Gerät |
 | `MenuButton` | Symbol, Text, für neue Spieler eine Einladung (`invitation`) | Hervorheben für neue Spieler |
 | `frameTheme` | Farben (`ColorScheme`), eigene Schrift über `copyWith` | Form von Knöpfen und Karten, in allen Spielen gleich, solange ein Spiel keine eigene nennt (`corners`, `buttons`) |
 | `OnlineGames`, `OnlineWays` | Abfrage am Server, Beschreibung einer Partie, Seiten | Abfragen im Takt, wartende Partien zuerst, Rückweg zur Startseite |

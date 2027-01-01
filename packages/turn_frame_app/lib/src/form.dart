@@ -171,6 +171,9 @@ void askFor(FocusNode field) {
   }
 }
 
+/// How long the names of players may be.
+const maxNameLength = 20;
+
 class NameField extends StatelessWidget {
   const NameField(
     this.controller, {
@@ -190,7 +193,7 @@ class NameField extends StatelessWidget {
     child: TextField(
       controller: controller,
       focusNode: focusNode,
-      maxLength: 20,
+      maxLength: maxNameLength,
       textCapitalization: TextCapitalization.words,
       decoration: InputDecoration(
         counterText: '',
@@ -200,6 +203,55 @@ class NameField extends StatelessWidget {
             ? FrameLocalizations.of(context).nameMissing
             : null,
       ),
+    ),
+  );
+}
+
+/// One player of a new game on this device: the name, and beside it what kind
+/// of player it is.
+class PlayerField extends StatelessWidget {
+  const PlayerField(
+    this.controller, {
+    super.key,
+    required this.hint,
+    required this.mark,
+    this.kind,
+  });
+
+  final TextEditingController controller;
+
+  /// What the player is called without a name.
+  final String hint;
+
+  /// In the colour of the player.
+  final Widget mark;
+
+  /// Something to choose from. Null for a player who is always human.
+  final Widget? kind;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: controller,
+            maxLength: maxNameLength,
+            textCapitalization: TextCapitalization.words,
+            decoration: InputDecoration(
+              counterText: '',
+              border: const OutlineInputBorder(),
+              hintText: hint,
+              prefixIcon: Center(widthFactor: 1, heightFactor: 1, child: mark),
+            ),
+          ),
+        ),
+        if (kind case final kind?) ...[
+          const SizedBox(width: 8),
+          Expanded(child: kind),
+        ],
+      ],
     ),
   );
 }
